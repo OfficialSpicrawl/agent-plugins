@@ -1,0 +1,13 @@
+identity:
+  name: monitors_latest
+  author: spicrawl
+  label:
+    en_US: Latest Monitor Changes
+description:
+  human:
+    en_US: "List each monitor's most recent saved change (monitor ID, event ID, time). Needs an API key with the monitors scope."
+  llm: 'List the latest saved change of every monitor that has one, newest first. Use it to see what changed recently, then call monitor_changes with a monitor_id and event_id for the diff. Costs no credits. The API key needs the monitors scope; a 403 means it is missing.'
+parameters: []
+extra:
+  python:
+    source: tools/monitors_latest.py

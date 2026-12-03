@@ -1,6 +1,6 @@
 # opencode-spicrawl
 
-[Spicrawl](https://spicrawl.com) plugin for [OpenCode](https://opencode.ai). It adds the Spicrawl MCP server to your OpenCode config, so agents can scrape pages to Markdown or JSON, run batch jobs, use persistent login sessions, look up request history and usage, and search the Spicrawl docs.
+[Spicrawl](https://spicrawl.com) plugin for [OpenCode](https://opencode.ai). It adds the Spicrawl MCP server to your OpenCode config, so agents can scrape pages to Markdown or JSON, run batch jobs, use persistent login sessions, read a site's brand kit, search job postings, watch pages for changes with webhook alerts, look up request history and usage, and search the Spicrawl docs.
 
 ## Install
 

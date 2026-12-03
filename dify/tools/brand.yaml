@@ -1,0 +1,31 @@
+identity:
+  name: brand
+  author: spicrawl
+  label:
+    en_US: Get Brand Assets
+description:
+  human:
+    en_US: "Read a site's name, logos, icons, colors, fonts, images, videos and social links from one rendered page. Links only."
+  llm: "Get a website's brand assets as JSON: identity (name, tagline, call to action), logos, icons, colors, fonts, images, videos and social links. Everything is a URL on the site; nothing is downloaded. Pass include to get only some sections."
+parameters:
+  - name: url
+    type: string
+    required: true
+    label:
+      en_US: URL
+    human_description:
+      en_US: "The http(s) address of the site's page, usually its home page."
+    llm_description: 'The full http or https URL of the site, usually its home page.'
+    form: llm
+  - name: include
+    type: string
+    required: false
+    label:
+      en_US: Sections
+    human_description:
+      en_US: 'Comma-separated: identity, logos, icons, colors, fonts, images, videos, socials. Empty returns all.'
+    llm_description: 'Comma-separated sections to return from: identity, logos, icons, colors, fonts, images, videos, socials. Omit for all.'
+    form: llm
+extra:
+  python:
+    source: tools/brand.py

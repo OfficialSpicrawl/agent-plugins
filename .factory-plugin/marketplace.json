@@ -1,13 +1,13 @@
 {
   "name": "spicrawl-plugins",
-  "description": "Web scraping for AI coding agents: the Spicrawl plugin fetches web pages as Markdown, runs batch jobs and keeps login sessions.",
+  "description": "Web scraping for AI coding agents: the Spicrawl plugin fetches web pages as Markdown, runs batch jobs, keeps login sessions, reads brand kits, searches job postings and monitors pages with webhook alerts.",
   "owner": {
     "name": "Spicrawl"
   },
   "plugins": [
     {
       "name": "spicrawl",
-      "description": "Web scraping for AI coding agents through the hosted Spicrawl MCP server: fetch a URL as clean Markdown, HTML, text or JSON, render JavaScript pages, extract fields with CSS selectors, run batch jobs and keep login sessions.",
+      "description": "Web scraping for AI coding agents through the hosted Spicrawl MCP server: fetch a URL as clean Markdown, HTML, text or JSON, render JavaScript pages, extract fields with CSS selectors, run batch jobs, keep login sessions, read a site's brand kit, search job postings and watch pages for changes with Slack, Discord or signed webhook alerts.",
       "source": "./plugins/spicrawl",
       "homepage": "https://docs.spicrawl.com/agents/mcp"
     }

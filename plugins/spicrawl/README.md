@@ -6,7 +6,7 @@ Spicrawl's hosted [Model Context Protocol](https://modelcontextprotocol.io/) (MC
 Claude Code, Factory Droid, Devin and GitHub Copilot CLI; Codex and Gemini CLI have their own
 packages in the same repository (see the table below). Through the full server the agent has 24
 `spicrawl_*` tools to fetch a web page as clean Markdown (or HTML, text or JSON), render pages that
-need JavaScript, extract fields with CSS selectors, run batch jobs and keep login sessions. You
+need JavaScript, extract fields with CSS selectors, run batch jobs, keep login sessions, read a site's brand kit, search job postings and watch pages for changes. You
 need an API key from <https://app.spicrawl.com>.
 
 Spicrawl is a web scraping API for AI agents. This plugin connects Cursor to the hosted Spicrawl MCP
@@ -18,6 +18,9 @@ With it, Cursor's agent can:
   you ask for them;
 - run batch jobs over lists of URLs and read the results as they finish;
 - keep persistent login sessions (cookies and storage) across requests;
+- read a site's brand kit: logos, colors, fonts, images and social links;
+- search open job postings;
+- watch a page for changes and alert Slack, Discord or a signed webhook;
 - read its request history, credits and usage;
 - search Spicrawl's own documentation.
 
@@ -54,13 +57,17 @@ called until one is set. The usage tools (`spicrawl_usage`, `spicrawl_usage_summ
 | MCP server | `mcp/cursor.json` | `spicrawl` at `https://mcp.spicrawl.com/mcp` (Streamable HTTP, API key as a Bearer token, no OAuth) |
 | Skill | `skills/spicrawl/SKILL.md` | When to use each tool, the HTTP API and CLI reference, error handling |
 
-The server offers 24 `spicrawl_*` tools:
+The server offers 30 `spicrawl_*` tools to every key, and 16 more webhook and monitor tools to keys with the `webhooks` or `monitors` scope:
 
 | Tools | Use them to |
 |---|---|
 | `spicrawl_scrape` | Fetch one URL as Markdown, HTML, text or JSON; extract fields; take a screenshot |
 | `spicrawl_batch_submit`, `_list`, `_status`, `_results`, `_task_content`, `_add_items`, `_close`, `_retry`, `_cancel` | Run and manage batch jobs over many URLs |
 | `spicrawl_session_create`, `_list`, `_get`, `_context`, `_release`, `_delete` | Keep a logged-in session across requests |
+| `spicrawl_brand` | Read a site's logos, colors, fonts, images and social links |
+| `spicrawl_jobs_search` | Search open job postings; each result has an `apply_url` |
+| `spicrawl_webhook_create`, `_get`, `_update`, `_delete`, `_test`, `_rotate_secret`, `_deliveries`, `spicrawl_webhooks_list` | Manage webhook endpoints (JSON, Slack or Discord). Need the `webhooks` scope |
+| `spicrawl_monitor_create`, `_get`, `_update`, `_delete`, `_check`, `_changes`, `_pages`, `spicrawl_monitors_list` | Watch a page or a whole site for changes. Need the `monitors` scope |
 | `spicrawl_requests_list`, `spicrawl_request_get` | Look up request history and failures |
 | `spicrawl_usage`, `spicrawl_usage_summary`, `spicrawl_usage_reconciliation` | Read credits and volume |
 | `spicrawl_docs_search`, `spicrawl_docs_read`, `spicrawl_docs_index` | Search and read Spicrawl's documentation |

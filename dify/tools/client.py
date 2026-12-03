@@ -6,7 +6,7 @@ from typing import Any
 import requests
 
 API_BASE = "https://api.spicrawl.com"
-USER_AGENT = "spicrawl-dify-plugin/0.1.5"
+USER_AGENT = "spicrawl-dify-plugin/0.2.0"
 # Target statuses Spicrawl bills as a success; anything else is returned at 0 credits.
 BILLED_STATUSES = (200, 404, 410)
 
@@ -30,6 +30,7 @@ def request(
     json: Any = None,
     params: dict[str, Any] | None = None,
     timeout: int = 120,
+    scope: str | None = None,
 ) -> requests.Response:
     """Call the API; raise SpicrawlError carrying the problem+json code, detail and hint on failure."""
     try:
@@ -54,6 +55,8 @@ def request(
     hint = (p.get("diagnostics") or {}).get("hint")
     if hint:
         msg += f" Hint: {hint}"
+    if r.status_code == 403 and scope:
+        msg += f" This tool needs an API key with the `{scope}` scope; add it on the API Keys page of your Spicrawl dashboard."
     if p.get("retryable"):
         msg += " (retryable)"
     raise SpicrawlError(msg)

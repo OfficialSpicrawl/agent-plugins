@@ -9,7 +9,7 @@ This plugin connects Dify to the [Spicrawl](https://spicrawl.com) web scraping A
 When a workflow or agent runs a Spicrawl tool, the plugin sends one HTTPS request to `https://api.spicrawl.com` containing:
 
 - Your Spicrawl API key, in the `Authorization` header.
-- The URL(s) you ask it to fetch, and the options you set: output format, JavaScript rendering, wait selector, include and exclude selectors, extraction rules (field names and CSS selectors), and a batch job ID.
+- The URL(s) you ask it to fetch, and the options you set: output format, JavaScript rendering, wait selector, include and exclude selectors, extraction rules (field names and CSS selectors), a batch job ID, job search filters (title, place, skills and so on), and monitor settings (page URL, name, selector, interval, webhook endpoint ID, monitor and event IDs). The brand tool sends the URL and the sections you pick.
 - If you fill in the optional Proxy URL field, that proxy URL, including any username and password in it. Spicrawl uses it to route that request and nothing else.
 
 The plugin does not send your Dify account details, workspace, conversation text, prompts, uploaded files or model output. Only the values above leave Dify, and only when a Spicrawl tool is run.

@@ -1,0 +1,52 @@
+identity:
+  name: monitor_changes
+  author: spicrawl
+  label:
+    en_US: Get Monitor Changes
+description:
+  human:
+    en_US: 'Read the confirmed changes of one monitor, newest first, each with its diff. Needs an API key with the monitors scope.'
+  llm: "List a monitor's confirmed changes, newest first, each with a unified diff (a site monitor returns a digest instead). Give event_id to fetch one specific change, or cursor (the next_cursor of a previous call) for older ones. The API key needs the monitors scope; a 403 means it is missing."
+parameters:
+  - name: monitor_id
+    type: string
+    required: true
+    label:
+      en_US: Monitor ID
+    human_description:
+      en_US: 'The ID of the monitor.'
+    llm_description: "The monitor's ID."
+    form: llm
+  - name: event_id
+    type: string
+    required: false
+    label:
+      en_US: Event ID
+    human_description:
+      en_US: 'Return only this change. Do not combine with Cursor.'
+    llm_description: 'Fetch one specific change by its event id (from monitors_latest).'
+    form: llm
+  - name: cursor
+    type: string
+    required: false
+    label:
+      en_US: Cursor
+    human_description:
+      en_US: 'The next_cursor from an earlier call, for older changes.'
+    llm_description: 'next_cursor from the previous call. Do not combine with event_id.'
+    form: llm
+  - name: limit
+    type: number
+    required: false
+    default: 20
+    min: 1
+    max: 100
+    label:
+      en_US: Max changes
+    human_description:
+      en_US: 'Changes per page, 1 to 100 (default 20).'
+    llm_description: 'Changes to return, 1-100.'
+    form: llm
+extra:
+  python:
+    source: tools/monitor_changes.py

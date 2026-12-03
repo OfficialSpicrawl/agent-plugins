@@ -9,7 +9,7 @@ Spicrawl's hosted [Model Context Protocol](https://modelcontextprotocol.io/) (MC
 for each tool, so setup is one install command plus an API key from <https://app.spicrawl.com>.
 Through the full server the agent gets 24 `spicrawl_*` tools: fetch a web page as clean Markdown
 (or HTML, text or JSON), render pages that need JavaScript, extract fields with CSS selectors, run
-batch jobs over lists of URLs, keep login sessions, and read its own request history and usage. For
+batch jobs over lists of URLs, keep login sessions, read a site's brand kit, search job postings, watch pages for changes with webhook alerts, and read its own request history and usage. For
 Claude Code, run `claude plugin marketplace add OfficialSpicrawl/agent-plugins && claude plugin install spicrawl@spicrawl-plugins`.
 For Gemini CLI, run `gemini extensions install https://github.com/OfficialSpicrawl/agent-plugins`.
 Cursor and Codex are in the table below.
@@ -24,6 +24,9 @@ Spicrawl is a web scraping API for AI agents. Through the MCP server an agent ca
 - scrape a web page to Markdown, HTML, text or JSON;
 - run batch jobs over lists of URLs;
 - keep persistent login sessions (cookies and storage);
+- read a site's brand kit: logos, colors, fonts, images and social links (`spicrawl_brand`);
+- search open job postings (`spicrawl_jobs_search`);
+- watch pages for changes and send alerts to Slack, Discord or a signed webhook (`spicrawl_monitor_*` and `spicrawl_webhook_*`, which need an API key with the `monitors` and `webhooks` scopes);
 - read its request history and its usage;
 - search Spicrawl's docs.
 
@@ -119,7 +122,7 @@ it does not use `/mcp`. It connects through OAuth at `https://mcp.spicrawl.com/c
 that endpoint is live: you sign in to your Spicrawl account and approve the connection, and no key
 is pasted into ChatGPT. That endpoint offers a restricted set of tools: `spicrawl_scrape` (GET
 requests only), `spicrawl_batch_submit`, `spicrawl_batch_status`, `spicrawl_batch_results` (up to
-25 URLs per job) and `spicrawl_docs_search` and `spicrawl_docs_read`. Until it is live, ChatGPT
+25 URLs per job), `spicrawl_brand`, `spicrawl_jobs_search` and `spicrawl_docs_search` and `spicrawl_docs_read`. Until it is live, ChatGPT
 cannot connect.
 
 ### Cursor
@@ -332,6 +335,7 @@ else runs on your machine.
 
 Fetch one URL as Markdown, HTML, text or JSON; extract named fields with CSS selectors; take a
 screenshot; run batch jobs over many URLs; keep a session's cookies and storage between requests;
+read a site's brand kit; search job postings; watch a page for changes and alert Slack or Discord;
 read its request history and credit usage; and search Spicrawl's documentation. The Markdown is the
 page's main content, which keeps token use down.
 

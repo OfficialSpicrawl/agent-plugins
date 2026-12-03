@@ -2,18 +2,19 @@
 
 To scrape a website in Dify, install the Spicrawl plugin, add a free Spicrawl API key, and use the **Scrape Web Page** tool: enter a URL and it returns the page as clean Markdown (or plain text or HTML) that LLMs, RAG pipelines and AI agents can read, including pages that need JavaScript to load.
 
-[Spicrawl](https://spicrawl.com) is a web scraping API. This plugin brings it into Dify workflows, chatflows and agents so you can scrape website content, extract structured data as JSON, and batch scrape a list of URLs in one run. Convert any URL into clean, structured data for a knowledge base, a RAG pipeline, or automated web data extraction and analysis.
+[Spicrawl](https://spicrawl.com) is a web scraping API. This plugin brings it into Dify workflows, chatflows and agents so you can scrape website content, extract structured data as JSON, batch scrape a list of URLs in one run, search job postings, read a site's brand assets and monitor pages for changes. Convert any URL into clean, structured data for a knowledge base, a RAG pipeline, or automated web data extraction and analysis.
 
 - **Website to Markdown.** The main content of a page, without navigation, footers and sidebars, so it costs fewer tokens. Plain text and raw HTML are also available.
 - **JavaScript rendering.** Turn it on, or wait for a CSS selector such as `.price`, when a normal scrape returns an empty or "loading" page.
 - **Structured data extraction.** Map field names to CSS selectors and get JSON back, or read the page's own JSON-LD and OpenGraph metadata with no selectors.
 - **Batch scraping.** Up to 100 URLs in one run.
+- **Job search, brand assets and page monitors.** Search open job postings, pull a site's logos, colors and fonts, and watch pages for changes.
 - **Your own proxy** (`http`, `https`, `socks5` or `socks5h`) when a site needs one.
 
 ## Configuration
 
 1. Install **Spicrawl Web Scraper** from the Dify Marketplace. You can also install the `.difypkg` file from a [`dify-v*` release](https://github.com/OfficialSpicrawl/agent-plugins/releases).
-2. Apply for an API key at https://app.spicrawl.com/dashboard/keys. The free plan includes 1,000 credits a month and needs no credit card. Keys look like `spicrawl_live_...` (spends credits) or `spicrawl_test_...` (cannot spend live credits). Give the key the `scrape` scope, plus `batch` if you will use Batch Scrape URLs. New keys have both by default.
+2. Apply for an API key at https://app.spicrawl.com/dashboard/keys. The free plan includes 1,000 credits a month and needs no credit card. Keys look like `spicrawl_live_...` (spends credits) or `spicrawl_test_...` (cannot spend live credits). Give the key the `scrape` scope, plus `batch` if you will use Batch Scrape URLs and `monitors` if you will use the monitor tools. Job search and brand assets need only `scrape`. Check that a new key has the scopes you need; a missing scope fails with a 403.
 3. In Dify, go to **Plugins > Spicrawl > To Authorize** and paste the key. Dify checks it with a free call that spends no credits.
 
 ![](./_assets/spicrawl-authorize.png)
@@ -46,12 +47,30 @@ Inputs: URLs (one per line) or Job ID, Output format, JavaScript rendering, Max 
 
 <img src="./_assets/spicrawl-batch.png" width="400" />
 
+### Search Job Postings
+
+Find open jobs from an index of company job boards (Greenhouse, Lever, Ashby, Workable, Y Combinator, Wellfound and more), refreshed about every 6 hours. Agents should use this instead of scraping job boards. Costs 2 credits per search.
+
+Inputs: Job title, Region, Country code, Workplace (any, remote, hybrid, on-site; work from home is remote), Posted within (`1h` to `72h`, or `1d` to `30d`), Visa sponsorship, Skills, Seniority, Employment type, Minimum yearly salary and currency, Job boards, Max results (1 to 50) and Cursor. At least a title or one filter is needed. The `text` output lists "title — company — location — apply link" and the cursor for the next page; `json` is the API response without contact data. Contact lookup is not offered.
+
+### Get Brand Assets
+
+Read a site's name, tagline, logos, icons, colors, fonts, images, videos and social links from one rendered page. Inputs: URL and Sections (comma-separated, empty for all). Links only; nothing is downloaded.
+
+### Monitor tools
+
+Watch a page for changes. These need an API key with the `monitors` scope; without it the tools fail with a 403 that names the scope.
+
+- **Create Page Monitor**: URL, Name, CSS selector, Check interval (seconds), Confirm checks, JavaScript rendering and an optional Webhook endpoint ID. The first check records a baseline, not a change.
+- **Get Monitor Changes**: Monitor ID, plus Event ID for one change or Cursor for older ones. Returns each change with its diff.
+- **Latest Monitor Changes**: the newest saved change of every monitor (monitor ID, event ID, time). Costs no credits.
+
 ## Usage
 
 ### Chatflow / Workflow Apps
 
 1. Add a **Spicrawl** tool node to your chatflow or workflow.
-2. Pick a tool: Scrape Web Page, Extract Page Data or Batch Scrape URLs.
+2. Pick a tool: Scrape Web Page, Extract Page Data, Batch Scrape URLs, Search Job Postings, Get Brand Assets, or one of the monitor tools.
 3. Define the inputs: a URL (typed in or taken from an earlier node) and any options, such as JavaScript rendering.
 4. Run it. Pass the `text` output to an LLM node, or to whichever step in your workflow indexes content for your knowledge base.
 
@@ -103,6 +122,7 @@ Download `spicrawl-<version>.difypkg` from the [GitHub releases page](https://gi
 
 | Version | What changed |
 |---|---|
+| 0.2.0 | Added job search, brand, and monitor tools (create a monitor, read its changes, latest changes across monitors). Job search leaves out contact lookup. |
 | 0.1.6 | Added automated GitHub releases; fixed manifest tags to match Dify's allowed tag enum. |
 | 0.1.5 | Initial release with Scrape, Extract, and Batch scrape tools. |
 

@@ -1,7 +1,7 @@
 {
   "name": "spicrawl",
-  "description": "Web scraping for AI coding agents through the hosted Spicrawl MCP server: fetch a URL as clean Markdown, HTML, text or JSON, render JavaScript pages, extract fields with CSS selectors, run batch jobs and keep login sessions.",
-  "version": "0.2.3",
+  "description": "Web scraping for AI coding agents through the hosted Spicrawl MCP server: fetch a URL as clean Markdown, HTML, text or JSON, render JavaScript pages, extract fields with CSS selectors, run batch jobs, keep login sessions, read a site's brand kit, search job postings and watch pages for changes with Slack, Discord or signed webhook alerts.",
+  "version": "0.3.0",
   "author": {
     "name": "Spicrawl",
     "email": "dev@spicrawl.com",
@@ -10,5 +10,5 @@
   "homepage": "https://docs.spicrawl.com/agents/mcp",
   "repository": "https://github.com/OfficialSpicrawl/agent-plugins",
   "license": "Apache-2.0",
-  "keywords": ["scraping", "web-scraping", "web-scraper", "markdown", "html-to-markdown", "mcp", "mcp-server", "ai-agents", "llm", "rag", "batch", "sessions", "data-extraction", "factory", "droid"]
+  "keywords": ["scraping", "web-scraping", "web-scraper", "markdown", "html-to-markdown", "mcp", "mcp-server", "ai-agents", "llm", "rag", "batch", "sessions", "data-extraction", "brand", "job-search", "monitoring", "webhooks", "factory", "droid"]
 }

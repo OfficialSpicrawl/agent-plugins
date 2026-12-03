@@ -7,6 +7,8 @@ This plugin works with your existing Spicrawl account.
 ## What it does
 
 - `spicrawl_scrape` — fetch one public page in Markdown, HTML, text, or JSON.
+- `spicrawl_brand` — read a site's logos, colors, fonts, images and social links.
+- `spicrawl_jobs_search` — search open job postings and get their apply links.
 - `spicrawl_batch_submit`, `spicrawl_batch_status`, `spicrawl_batch_results` — run batch jobs over up to 25 URLs.
 - `spicrawl_docs_search`, `spicrawl_docs_read` — search and read Spicrawl docs.
 

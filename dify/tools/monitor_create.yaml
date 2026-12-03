@@ -1,0 +1,81 @@
+identity:
+  name: monitor_create
+  author: spicrawl
+  label:
+    en_US: Create Page Monitor
+description:
+  human:
+    en_US: 'Watch a page for changes. Needs an API key with the monitors scope.'
+  llm: 'Start watching one web page for changes. The first check records a baseline; later confirmed changes are read with the monitor_changes tool, or sent to a webhook endpoint if webhook_endpoint_id is set. The API key needs the monitors scope; a 403 means it is missing.'
+parameters:
+  - name: url
+    type: string
+    required: true
+    label:
+      en_US: URL
+    human_description:
+      en_US: 'The http(s) page to watch.'
+    llm_description: 'The full http or https URL to watch.'
+    form: llm
+  - name: name
+    type: string
+    required: false
+    label:
+      en_US: Name
+    human_description:
+      en_US: "Optional label, up to 100 characters. Defaults to the site's host."
+    llm_description: 'Optional short name for the monitor.'
+    form: llm
+  - name: selector
+    type: string
+    required: false
+    label:
+      en_US: CSS selector
+    human_description:
+      en_US: 'Optional. Watch only the text of elements matching this selector. Empty watches the main content.'
+    llm_description: 'Optional CSS selector to watch part of the page.'
+    form: llm
+  - name: interval_seconds
+    type: number
+    required: false
+    min: 60
+    max: 2592000
+    label:
+      en_US: Check interval (seconds)
+    human_description:
+      en_US: "Between your plan's minimum and 2,592,000 (30 days). Empty uses the plan minimum."
+    llm_description: 'Seconds between checks, at least 60. Omit for the plan default.'
+    form: llm
+  - name: confirm_checks
+    type: number
+    required: false
+    min: 1
+    max: 10
+    label:
+      en_US: Confirm checks
+    human_description:
+      en_US: 'How many checks in a row must see a new version before it counts as a change, 1 to 10. Use 2 or more for pages that flicker.'
+    llm_description: 'Checks in a row that must agree on a change, 1-10. Default 1.'
+    form: llm
+  - name: js_render
+    type: boolean
+    required: false
+    default: false
+    label:
+      en_US: JavaScript rendering
+    human_description:
+      en_US: 'Render the page in a browser before reading it. Costs more credits per check.'
+    llm_description: 'Set true when the page builds its content with JavaScript.'
+    form: llm
+  - name: webhook_endpoint_id
+    type: string
+    required: false
+    label:
+      en_US: Webhook endpoint ID
+    human_description:
+      en_US: 'Optional. A webhook endpoint that receives monitor.changed and monitor.failed.'
+    llm_description: 'Optional ID of an existing webhook endpoint to notify on changes.'
+    form: llm
+extra:
+  python:
+    source: tools/monitor_create.py
