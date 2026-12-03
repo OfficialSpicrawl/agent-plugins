@@ -1,7 +1,7 @@
 {
   "name": "opencode-spicrawl",
   "version": "0.1.2",
-  "description": "Spicrawl plugin for OpenCode: adds the Spicrawl MCP server so agents can scrape web pages to Markdown or JSON",
+  "description": "Spicrawl plugin for OpenCode: adds the Spicrawl MCP server so agents can scrape web pages to Markdown or JSON, read brand kits, search job postings and monitor pages with webhooks",
   "type": "module",
   "main": "index.js",
   "exports": {
@@ -27,7 +27,11 @@
     "ai-agents",
     "llm",
     "rag",
-    "data-extraction"
+    "data-extraction",
+    "brand",
+    "job-search",
+    "monitoring",
+    "webhooks"
   ],
   "license": "Apache-2.0",
   "author": {

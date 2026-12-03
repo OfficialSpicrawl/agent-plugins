@@ -1,7 +1,7 @@
 {
   "name": "spicrawl",
   "displayName": "Spicrawl",
-  "description": "Scrape web pages to Markdown or JSON, with batch jobs and persistent login sessions.",
+  "description": "Scrape web pages to Markdown or JSON, with batch jobs, persistent login sessions, brand kits, job search and page monitoring with webhooks.",
   "homepage": "https://spicrawl.com",
   "repository": "https://github.com/OfficialSpicrawl/mcp",
   "logo": "logo.png",

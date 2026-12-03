@@ -10,6 +10,9 @@ Use them to:
   `spicrawl_batch_results`.
 - Keep a logged-in session (cookies and storage) and reuse it with `session_id`:
   `spicrawl_session_create` and the other `spicrawl_session_*` tools.
+- Read a site's brand kit (logos, colors, fonts, images, social links): `spicrawl_brand`.
+- Search open job postings: `spicrawl_jobs_search` (`workplace: ["remote"]` for work-from-home, up to 50 per call, `next_cursor` for more; give people each posting's `apply_url`). Do not scrape job boards for a search the index covers.
+- Watch a page for changes and alert Slack, Discord or a signed webhook: `spicrawl_webhook_create` (`format` `slack`, `discord` or `json`; events `monitor.changed`, `monitor.failed`), then `spicrawl_monitor_create` with `webhook_endpoint_id`. Both tool families appear only for an API key with the `webhooks` / `monitors` scope; see also `spicrawl_webhook_*` and `spicrawl_monitor_*`.
 - Look up past requests and failures: `spicrawl_requests_list`, `spicrawl_request_get`.
 - Read usage: `spicrawl_usage`, `spicrawl_usage_summary`, `spicrawl_usage_reconciliation`. These
   need an API key with the `read` scope.

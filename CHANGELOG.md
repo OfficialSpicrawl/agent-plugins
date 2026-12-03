@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0 / Job search, brand and monitors (2026-12-03)
+
+### Skills and listings cover more of the hosted server
+
+- The `spicrawl` skill and the OpenAI `fetch-web-pages` skill now cover brand kits (`spicrawl_brand`) and job search (`spicrawl_jobs_search`), with recipes for finding remote jobs and paging through results.
+- The `spicrawl` skill also covers page monitoring and webhooks (`spicrawl_monitor_*`, `spicrawl_webhook_*`): a recipe to watch a page and alert Slack or Discord, and the `webhooks` and `monitors` key scopes these tools need. The ChatGPT skill leaves them out because the ChatGPT connection does not offer them.
+- The skill's CLI section lists `spicrawl brand`, `spicrawl webhooks`, `spicrawl monitors` and `spicrawl jobs search`.
+- Descriptions and keywords in every marketplace listing, plugin manifest, `GEMINI.md`, the OpenCode package and the READMEs mention brand kits, job search and page monitoring with webhooks.
+
 ## 0.2.3 / Coordinated release (2026-11-05)
 
 ### New release automation
