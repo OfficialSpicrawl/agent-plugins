@@ -49,8 +49,8 @@ parameters:
     label:
       en_US: JavaScript rendering
     human_description:
-      en_US: Run the page's JavaScript before extracting. Use it when selectors match nothing on a script-built page. Costs more credits.
-    llm_description: Set true when fields came back empty because the page builds its content with JavaScript.
+      en_US: Turn it on when the page loads part of its content with scripts (1 credit). Leave it off for normal and blocked pages.
+    llm_description: Leave unset for normal and blocked pages. Set true when the page loads part of its content with scripts (1 credit).
     form: llm
   - name: wait_for
     type: string

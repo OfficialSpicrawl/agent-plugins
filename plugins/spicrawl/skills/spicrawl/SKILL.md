@@ -55,7 +55,7 @@ Connect a client to `https://mcp.spicrawl.com/mcp` with the header
 
 | Tool | Use it to |
 |---|---|
-| `spicrawl_scrape` | Fetch one URL. Arguments: `url`, `format` (`markdown` default, `text`, `html`, `json`), `render` (JavaScript), `proxy`, `mode`, `wait_for`, `wait`, `main_content_only`, `include_tags`, `exclude_tags`, `links`, `autoparse`, `extract`, `screenshot`, `actions`, `session_id`, `cache`, `max_cost` and the other `/v1/scrape` fields. Note `render`/`format` instead of the API's `js_render`/`response_format`. Rendering is chosen automatically from the other fields; there is no field to pick it. |
+| `spicrawl_scrape` | Fetch one URL. Arguments: `url`, `format` (`markdown` default, `text`, `html`, `json`), `render` (leave it unset for normal and blocked pages; `true` for a page that loads part of its content with scripts or when you send `wait_for`, 1 credit; `false` forces a plain fetch), `proxy`, `mode`, `wait_for`, `wait`, `main_content_only`, `include_tags`, `exclude_tags`, `links`, `autoparse`, `extract`, `screenshot`, `actions`, `session_id`, `cache`, `max_cost` and the other `/v1/scrape` fields. Note `render`/`format` instead of the API's `js_render`/`response_format`. Rendering is chosen automatically from the other fields; there is no field to pick it. |
 | `spicrawl_batch_submit` | Start an async job over a list of URLs (`urls` or `items`, plus shared settings such as `render`, `format`, `wait_for`). |
 | `spicrawl_batch_status` / `spicrawl_batch_list` | Poll one job / list jobs. |
 | `spicrawl_batch_results` | Read finished items (paged with `cursor`). |
@@ -91,7 +91,7 @@ also pass `--base-url` or set `SPICRAWL_BASE_URL`; the MCP, docs and skill URLs 
 
 ~~~bash
 spicrawl scrape https://example.com --format markdown                   # one page
-spicrawl scrape https://example.com/app --render --wait-for '.content'  # JavaScript page
+spicrawl scrape https://example.com/app --wait-for '.content'            # script-built page
 spicrawl scrape https://example.de --proxy "$MY_PROXY_URL"               # through your own proxy
 spicrawl scrape https://example.com/p/1 --extract '{"title":"h1","price":".price"}'
 spicrawl scrape - --format markdown --concurrency 8 < urls.txt          # a list of URLs, one JSON line each
@@ -161,9 +161,9 @@ Unknown fields are rejected with `400`: send only the fields below.
 |---|---|---|
 | `url` | string | **Required.** The page to fetch. |
 | `response_format` | string | `markdown` (default), `html`, `text`, `json` (envelope with metadata), `pdf`. |
-| `js_render` | bool | The content is built by JavaScript (SPA, empty HTML shell). |
+| `js_render` | bool | Leave it unset for normal and blocked pages (the request runs `mode: auto`). Set `true` when the page loads part of its content with scripts, or when you need `wait_for`: JavaScript rendering, 1 credit. `false` forces a plain fetch only. |
 | `impersonate` | bool | Fetch tier only: present a current browser TLS/HTTP2 fingerprint. On by default and free; send `false` only to turn it off. |
-| `mode` | string | `auto` climbs from a plain fetch to JavaScript rendering, then a full browser, moving up only when the previous step was met by a challenge or a non-billable status, and bills only the step that served. Not with `js_render`. |
+| `mode` | string | `auto` (the default when no engine options are sent) climbs from a plain fetch to JavaScript rendering, then a full browser, moving up only when the previous step was met by a challenge or a non-billable status, and bills only the step that served. Not with `js_render`. |
 | `engine` | string | Deprecated and ignored: rendering is chosen automatically from `js_render`, `screenshot`, `actions`, `block_resources`, `response_format` and `mode`. Do not send it. |
 | `wait_for` / `wait_for_timeout` | string / int ms | CSS selector to wait for before capturing, and its cap. |
 | `wait` | int ms | Flat delay after load. |
@@ -314,9 +314,9 @@ Do not plan around it. For clicks, typing and scrolling on a page, use `actions`
 
 | Rendering tier (`X-Engine`) | Reached with | Credits |
 |---|---|---|
-| `fetch`: plain fetch | the default | 1 |
-| `js`: JavaScript rendering | `js_render` | 3 |
-| `browser`: a full browser | `screenshot`, `pdf`, `actions`, `block_resources`, or an automatic step up after a bot challenge (`mode: auto`, or a request through your own `proxy`) | 8 |
+| `fetch`: plain fetch | the first step of the default (`mode: auto`), or `js_render: false` | 1 |
+| `js`: JavaScript rendering | an automatic step up when the fetch was blocked or empty (1), or `js_render: true` | 1 |
+| `browser`: a full browser | `screenshot`, `pdf`, `actions`, `block_resources`, or an automatic step up after a bot challenge (`mode: auto`, or a request through your own `proxy`) | 2 on the automatic path, 8 when you ask for it |
 
 You pay for the tier that actually served the request (`X-Engine`) and you do not choose it: the
 fields you send do. **Failures cost
@@ -371,9 +371,9 @@ Errors are RFC 7807 JSON (`application/problem+json`):
 
 ## Playbook
 
-1. Start cheap: `{"url": …, "response_format": "markdown"}` (1 credit).
+1. Start with `{"url": …, "response_format": "markdown"}`. It runs `mode: auto`: fetch (1 credit), then JavaScript rendering (1), then a full browser (2), climbing only when blocked or empty.
 2. Check the site's status (`X-Target-Status`), not just the HTTP status.
-3. Empty or skeleton content → `js_render: true` (or `mode: "auto"`).
+3. Blocked or an empty script shell → auto climbs on its own. A page that returns some content but builds the rest with scripts, or any use of `wait_for` → `js_render: true` (1 credit). `js_render: false` forces a plain fetch.
 4. Blocked or challenged → retry, then the user's own `proxy`; still blocked → stop and report.
 5. Need fields, not prose → `autoparse: true` first, then an `extract` schema.
 6. More than about 20 URLs → a batch job (or `spicrawl scrape -` with `--concurrency`), not a loop.

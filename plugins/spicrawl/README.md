@@ -127,8 +127,10 @@ plugin itself runs no code on your machine.
 
 ### Does it work on pages that need JavaScript?
 
-Yes. If a plain fetch comes back empty, the agent can ask for JavaScript rendering. A plain fetch
-costs 1 credit and JavaScript rendering costs 3.
+Yes, with no setting needed. A request with no render option starts as a plain fetch and climbs to
+JavaScript rendering, then a full browser, only when the page is blocked or empty. Credits are 1, 1
+and 2 for those steps. `render: true` renders the JavaScript at 1 credit: set it when a page loads part of its content with
+scripts or you need `wait_for`. `render: false` forces a plain fetch.
 
 ### Can it crawl a whole website?
 

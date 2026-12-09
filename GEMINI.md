@@ -20,8 +20,9 @@ Use them to:
 
 ## Rules
 
-- Start with the cheapest request: `format: markdown`, no rendering. If the content is empty or a
-  skeleton, retry with `render: true`.
+- Start with `format: markdown` and no render option: Spicrawl fetches, then renders JavaScript, then
+  uses a full browser, climbing only when blocked or empty (1, 1, 2 credits). Set `render: true` (1 credit) when a page
+  loads part of its content with scripts or you need `wait_for`; `render: false` forces a plain fetch.
 - Check the target site's status, not only the API's. Errors carry a `code` and a `retryable` flag;
   retry only when `retryable` is true, and back off.
 - A failed request costs 0 credits, but a retried successful request is billed again. Set
