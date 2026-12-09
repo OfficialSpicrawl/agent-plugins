@@ -33,7 +33,7 @@
         "defaultPrompt": [
           "Fetch https://example.com/docs/start as Markdown and summarize it.",
           "Get the headline and author from https://example.com/news/launch.",
-          "Render https://example.com/app and return its main text."
+          "Read https://example.com/app and return its main text."
         ],
         "brandColor": "#101112",
         "composerIcon": "./assets/logo.png",
@@ -56,9 +56,9 @@
             },
             {
               "description": "Render a page that builds its content with JavaScript.",
-              "prompt": "Fetch https://quotes.toscrape.com/js/ and list the first three quotes with their authors. The quotes are added by JavaScript, so render the page.",
+              "prompt": "Fetch https://quotes.toscrape.com/js/ and list the first three quotes with their authors. The quotes are added by JavaScript.",
               "tools_triggered": "spicrawl_scrape",
-              "expected_behavior": "Calls spicrawl_scrape for https://quotes.toscrape.com/js/ with render true (it may first try without render, find the quote list empty, and then render). The reply lists three quotes with their authors, taken from the rendered page."
+              "expected_behavior": "Calls spicrawl_scrape for https://quotes.toscrape.com/js/ without setting render (Spicrawl climbs to JavaScript rendering by itself). The reply lists three quotes with their authors, taken from the rendered page."
             },
             {
               "description": "Run a small batch of URLs, then read the results.",
