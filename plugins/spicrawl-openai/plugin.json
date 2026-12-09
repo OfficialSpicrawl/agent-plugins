@@ -56,9 +56,9 @@
             },
             {
               "description": "Render a page that builds its content with JavaScript.",
-              "prompt": "Fetch https://quotes.toscrape.com/js/ and list the first three quotes with their authors. The quotes are added by JavaScript.",
+              "prompt": "Fetch https://quotes.toscrape.com/js/ and list the first three quotes with their authors. The quotes are added by JavaScript, so render the page.",
               "tools_triggered": "spicrawl_scrape",
-              "expected_behavior": "Calls spicrawl_scrape for https://quotes.toscrape.com/js/ without setting render (Spicrawl climbs to JavaScript rendering by itself). The reply lists three quotes with their authors, taken from the rendered page."
+              "expected_behavior": "Calls spicrawl_scrape for https://quotes.toscrape.com/js/ with render true. The reply lists three quotes with their authors, taken from the rendered page."
             },
             {
               "description": "Run a small batch of URLs, then read the results.",
