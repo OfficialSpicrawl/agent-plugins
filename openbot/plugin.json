@@ -2,21 +2,22 @@
   "slug": "spicrawl",
   "name": "Spicrawl",
   "tagline": "Web scraping for AI agents",
-  "description": "Spicrawl lets agents scrape web pages to Markdown, HTML, text or JSON, run batch jobs over lists of URLs, extract structured data with CSS selectors, keep persistent login sessions, read a site's brand kit, search job postings and monitor pages for changes with webhook alerts.",
+  "description": "Spicrawl lets agents scrape web pages to Markdown, HTML, text or JSON, run batch jobs over lists of URLs, extract structured data with CSS selectors, keep persistent login sessions, read a site's brand kit, search job postings and monitor pages for changes with webhook alerts, crawl sites and audit websites.",
   "category": "research",
   "creatorName": "Spicrawl",
   "iconUrl": "https://spicrawl.com/favicon.ico",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "prompts": [
     { "id": "prompt-scrape", "text": "Fetch this page as clean Markdown." },
     { "id": "prompt-research", "text": "Research these competitors and cite each source." },
-    { "id": "prompt-batch", "text": "Scrape every URL in this list and summarize them." }
+    { "id": "prompt-batch", "text": "Scrape every URL in this list and summarize them." },
+    { "id": "prompt-audit", "text": "Audit this website and list what is missing." }
   ],
   "apps": [
     {
       "id": "app-spicrawl-mcp",
       "name": "Spicrawl",
-      "description": "Web scraping, batch jobs, session management, brand kits, job search, and page monitoring over Spicrawl's hosted MCP server with an API key.",
+      "description": "Web scraping, batch jobs, session management, brand kits, job search, page monitoring, site crawls and website audits over Spicrawl's hosted MCP server with an API key.",
       "iconUrl": "https://spicrawl.com/favicon.ico",
       "server": {
         "name": "spicrawl",

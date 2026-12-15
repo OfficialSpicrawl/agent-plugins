@@ -1,6 +1,6 @@
 # Spicrawl OpenAI Plugin
 
-Fetch public web pages you name and return them as Markdown, HTML, text, or JSON. Render JavaScript pages, extract fields with CSS selectors, and run batch jobs over lists of URLs. You can also search Spicrawl's documentation.
+Fetch public web pages you name and return them as Markdown, HTML, text, or JSON. Render JavaScript pages, extract fields with CSS selectors, and run batch jobs over lists of URLs. List and crawl a site you name, and audit a website and its social profiles. You can also search Spicrawl's documentation.
 
 This plugin works with your existing Spicrawl account.
 
@@ -9,7 +9,10 @@ This plugin works with your existing Spicrawl account.
 - `spicrawl_scrape` — fetch one public page in Markdown, HTML, text, or JSON.
 - `spicrawl_brand` — read a site's logos, colors, fonts, images and social links.
 - `spicrawl_jobs_search` — search open job postings and get their apply links.
-- `spicrawl_batch_submit`, `spicrawl_batch_status`, `spicrawl_batch_results` — run batch jobs over up to 25 URLs.
+- `spicrawl_batch_submit`, `spicrawl_batch_status`, `spicrawl_batch_results`, `spicrawl_batch_list`, `spicrawl_batch_cancel` — run batch jobs over up to 25 URLs, list them, and cancel one.
+- `spicrawl_map` — list a site's URLs without fetching them.
+- `spicrawl_crawl_start`, `spicrawl_crawl_status`, `spicrawl_crawl_pages`, `spicrawl_crawl_cancel`, `spicrawl_crawls_list` — crawl a site you name in the background (up to 100 pages, 50 credits unless you set another cap) and read its pages.
+- `spicrawl_audit_start`, `spicrawl_audit_get`, `spicrawl_audits_list`, `spicrawl_audit_cancel` — audit a website and its social profiles. It takes a few minutes. The report has findings with evidence, no verdict and no score, and lists what could not be checked.
 - `spicrawl_docs_search`, `spicrawl_docs_read` — search and read Spicrawl docs.
 
 The plugin only fetches public pages with GET requests. It cannot sign in to sites, solve CAPTCHAs, submit forms, or bypass access controls.
@@ -46,6 +49,8 @@ Replace `OPENAI_APP_ID` with the real app ID from your OpenAI registered app bef
 
 | Version | What changed |
 |---|---|
+| 0.4.0 | Added map, crawl, audit, batch list and batch cancel tools. A crawl or audit needs a site you name. |
+| 0.3.0 | Added brand kit and job search tools. |
 | 0.2.3 | Added registered ChatGPT app mapping (`.app.json`) so the plugin is available on ChatGPT mobile and web, not only desktop. |
 | 0.2.2 | Initial public release for ChatGPT/Codex: fetch, render, extract, batch, and docs search tools. |
 

@@ -1,6 +1,6 @@
 # opencode-spicrawl
 
-[Spicrawl](https://spicrawl.com) plugin for [OpenCode](https://opencode.ai). It adds the Spicrawl MCP server to your OpenCode config, so agents can scrape pages to Markdown or JSON, run batch jobs, use persistent login sessions, read a site's brand kit, search job postings, watch pages for changes with webhook alerts, look up request history and usage, and search the Spicrawl docs.
+[Spicrawl](https://spicrawl.com) plugin for [OpenCode](https://opencode.ai). It adds the Spicrawl MCP server to your OpenCode config, so agents can scrape pages to Markdown or JSON, run batch jobs, use persistent login sessions, read a site's brand kit, search job postings, watch pages for changes with webhook alerts, crawl sites, audit websites, look up request history and usage, and search the Spicrawl docs.
 
 ## Install
 
@@ -79,6 +79,7 @@ You can also download the source ZIP from the [GitHub releases page](https://git
 
 | Version | What changed |
 |---|---|
+| 0.1.3 | Description and keywords mention site crawls and website audits. No behaviour change. |
 | 0.1.2 | Added automated GitHub and npm releases as part of the coordinated plugin release pipeline. |
 | 0.1.1 | Updated repository links to `OfficialSpicrawl/agent-plugins`. |
 | 0.1.0 | First release: adds the Spicrawl remote MCP server from `SPICRAWL_API_KEY`. |

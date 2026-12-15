@@ -1,0 +1,136 @@
+identity:
+  name: audit_start
+  author: spicrawl
+  label:
+    en_US: Start Website Audit
+description:
+  human:
+    en_US: 'Audit a website and its LinkedIn, Facebook and Instagram profiles. Runs in the background; read the result with Get Audit Report. Needs an API key with the scrape scope and a plan that includes crawl.'
+  llm: 'Start an audit of a website and its social profiles: required policy pages, contact details, name match, restricted goods, domain and TLS, brand basics, and recent posts. It returns an audit ID at once and runs for a few minutes. Then call audit_get with that ID every 5 to 10 seconds until it is completed. Each page fetched is billed as a scrape, with no audit fee. The audit gives findings with evidence, no verdict and no score; never present it as one.'
+parameters:
+  - name: url
+    type: string
+    required: true
+    label:
+      en_US: URL
+    human_description:
+      en_US: 'The http(s) site to audit.'
+    llm_description: 'The full http or https URL of the site to audit.'
+    form: llm
+  - name: preset
+    type: select
+    required: false
+    default: full
+    label:
+      en_US: Preset
+    human_description:
+      en_US: 'compliance vets a merchant or seller (policy pages, contact details, name match, restricted goods). brand reviews a site and brand. full runs both.'
+    llm_description: 'compliance to vet a merchant, brand to review a site and brand, full for both (default).'
+    options:
+      - value: full
+        label:
+          en_US: Full
+      - value: compliance
+        label:
+          en_US: Compliance
+      - value: brand
+        label:
+          en_US: Brand
+    form: llm
+  - name: region
+    type: select
+    required: false
+    default: global
+    label:
+      en_US: Region
+    human_description:
+      en_US: 'IN also requires a shipping page and a pricing page.'
+    llm_description: 'IN for an Indian business, otherwise global (default).'
+    options:
+      - value: global
+        label:
+          en_US: Global
+      - value: IN
+        label:
+          en_US: India
+    form: llm
+  - name: legal_name
+    type: string
+    required: false
+    label:
+      en_US: Declared legal name
+    human_description:
+      en_US: 'The business name you were told. It is compared with the names found on the site.'
+    llm_description: 'Optional legal name the business declared.'
+    form: llm
+  - name: category
+    type: string
+    required: false
+    label:
+      en_US: Declared category
+    human_description:
+      en_US: 'What the business says it sells, for example apparel. A restricted-goods mention that contradicts it is rated high.'
+    llm_description: 'Optional declared business category.'
+    form: llm
+  - name: country
+    type: string
+    required: false
+    label:
+      en_US: Declared country
+    human_description:
+      en_US: 'Optional.'
+    llm_description: 'Optional declared country.'
+    form: llm
+  - name: products
+    type: string
+    required: false
+    label:
+      en_US: Declared products
+    human_description:
+      en_US: 'Optional. Comma-separated.'
+    llm_description: 'Optional comma-separated list of declared products.'
+    form: llm
+  - name: socials
+    type: string
+    required: false
+    label:
+      en_US: Social profile URLs
+    human_description:
+      en_US: 'Optional. Up to 5 profile URLs, comma-separated. Empty reads the profiles the site links to.'
+    llm_description: 'Optional comma-separated profile URLs, at most 5.'
+    form: llm
+  - name: max_pages
+    type: number
+    required: false
+    min: 1
+    max: 30
+    label:
+      en_US: Most site pages
+    human_description:
+      en_US: 'The most site pages to fetch, 1 to 30. Empty uses 15.'
+    llm_description: 'Most site pages to fetch, 1-30. Default 15.'
+    form: llm
+  - name: posts_limit
+    type: number
+    required: false
+    min: 0
+    max: 25
+    label:
+      en_US: Posts per profile
+    human_description:
+      en_US: 'Recent posts to read per profile, 0 to 25. 0 reads none. Empty uses 10.'
+    llm_description: 'Recent posts per profile, 0-25. Default 10.'
+    form: llm
+  - name: include_content
+    type: boolean
+    required: false
+    default: false
+    label:
+      en_US: Include page text
+    human_description:
+      en_US: 'Also return the text of each policy page found. Makes the result larger.'
+    llm_description: 'Set true to get the text of each found policy page.'
+    form: llm
+extra:
+  python:
+    source: tools/audit_start.py
