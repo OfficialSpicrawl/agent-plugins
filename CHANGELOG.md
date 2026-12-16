@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0 / Monitors and usage in ChatGPT (2026-12-16)
+
+- ChatGPT (`spicrawl-openai`): the skill, descriptions, capabilities, test cases and release notes add the ten monitor tools, `spicrawl_usage` and `spicrawl_usage_summary`. They need MCP server 0.9.0 and two new permissions, `monitors` and `read`; ChatGPT asks for them the first time it uses one of these tools.
+- The skill creates a monitor only when the user asks, and first says what it costs, that it runs until it is paused or deleted, and that it stops if ChatGPT is disconnected.
+- Shared collection version: `0.4.0` to `0.5.0`. The other plugins have no changes. Dify, OpenCode and OpenBot keep their versions.
+
 ## 0.4.0 / Site audits, map and crawl (2026-12-15)
 
 ### Skills and listings cover audits, map and crawl

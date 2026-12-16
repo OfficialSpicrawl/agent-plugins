@@ -49,6 +49,7 @@ Replace `OPENAI_APP_ID` with the real app ID from your OpenAI registered app bef
 
 | Version | What changed |
 |---|---|
+| 0.5.0 | Added monitor and usage tools. They need two new permissions, which ChatGPT asks for the first time it uses one. |
 | 0.4.0 | Added map, crawl, audit, batch list and batch cancel tools. A crawl or audit needs a site you name. |
 | 0.3.0 | Added brand kit and job search tools. |
 | 0.2.3 | Added registered ChatGPT app mapping (`.app.json`) so the plugin is available on ChatGPT mobile and web, not only desktop. |
