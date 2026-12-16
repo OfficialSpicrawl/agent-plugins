@@ -1,6 +1,6 @@
 {
   "name": "spicrawl",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Web scraping for AI coding agents through the hosted Spicrawl MCP server: fetch a URL as clean Markdown, HTML, text or JSON, render JavaScript pages, extract fields with CSS selectors, run batch jobs, keep login sessions, read a site's brand kit, search job postings and watch pages for changes with Slack, Discord or signed webhook alerts, crawl a site and audit a website and its social profiles.",
   "contextFileName": "GEMINI.md",
   "mcpServers": {

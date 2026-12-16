@@ -184,6 +184,7 @@ This folder is shared by several agent tools. Each tool has its own release ZIP 
 
 | Version | What changed |
 |---|---|
+| 0.5.0 | No change to this skill. The version moves with the collection: the ChatGPT plugin gained monitors and usage. |
 | 0.4.0 | The skill covers site audits (`spicrawl_audit_*`, `spicrawl audit`), map and crawl, and the `crawl.*` and `audit.*` webhook events. |
 | 0.3.0 | The skill covers brand kits, job search, monitors and webhooks. |
 | 0.2.3 | Added release ZIPs for every supported agent tool; plugin behavior unchanged. |

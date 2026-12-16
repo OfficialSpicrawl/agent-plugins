@@ -124,7 +124,7 @@ it does not use `/mcp`. It connects through OAuth at `https://mcp.spicrawl.com/c
 that endpoint is live: you sign in to your Spicrawl account and approve the connection, and no key
 is pasted into ChatGPT. That endpoint offers a restricted set of tools: `spicrawl_scrape` (GET
 requests only), `spicrawl_batch_submit`, `spicrawl_batch_status`, `spicrawl_batch_results` (up to
-25 URLs per job), `spicrawl_brand`, `spicrawl_jobs_search`, `spicrawl_map`, `spicrawl_crawl_start`, `_crawl_status`, `_crawl_pages`, `_crawl_cancel`, `spicrawl_crawls_list`, `spicrawl_audit_start`, `_audit_get`, `_audits_list`, `_audit_cancel`, `spicrawl_batch_list`, `spicrawl_batch_cancel`, and `spicrawl_docs_search` and `spicrawl_docs_read`. Until it is live, ChatGPT
+25 URLs per job), `spicrawl_brand`, `spicrawl_jobs_search`, `spicrawl_map`, `spicrawl_crawl_start`, `_crawl_status`, `_crawl_pages`, `_crawl_cancel`, `spicrawl_crawls_list`, `spicrawl_audit_start`, `_audit_get`, `_audits_list`, `_audit_cancel`, `spicrawl_batch_list`, `spicrawl_batch_cancel`, the ten monitor tools (`spicrawl_monitor_*`, `spicrawl_monitors_list`, `spicrawl_monitors_latest_changes`), `spicrawl_usage`, `spicrawl_usage_summary`, and `spicrawl_docs_search` and `spicrawl_docs_read`. Until it is live, ChatGPT
 cannot connect.
 
 ### Cursor
@@ -447,10 +447,10 @@ Notes:
   own `~/.cursor/mcp.json`.
 - `opencode/` is the source of the npm package `opencode-spicrawl` (OpenCode has no plugin
   marketplace format). It has its own `package.json` version and is published to npm separately
-  from these manifests, so its version does not have to match `0.4.0`.
+  from these manifests, so its version does not have to match `0.5.0`.
 - The collection version is `version` in `gemini-extension.json` and in the manifests under
   `plugins/` (`.claude-plugin`, `.cursor-plugin`, `.factory-plugin`, `.github/plugin` and
-  `spicrawl-openai/plugin.json`). It is `0.4.0` (0.4.0 added crawl, map and audit to the skills and listings; 0.3.0 added brand, job search and monitors; 0.2.0 added the Dify and n8n integrations; 0.2.1 aligned the skill with the public
+  `spicrawl-openai/plugin.json`). It is `0.5.0` (0.5.0 added monitors and usage to the ChatGPT plugin; 0.4.0 added crawl, map and audit to the skills and listings; 0.3.0 added brand, job search and monitors; 0.2.0 added the Dify and n8n integrations; 0.2.1 aligned the skill with the public
   rendering tiers; 0.2.2 added the plugin `README.md` and `LICENSE`, and the category and tags in the Cursor manifest, for Cursor marketplace review; 0.2.3 added the registered ChatGPT app mapping for mobile/web support and release workflows for every plugin format) and these files are bumped together. `opencode/`, `dify/` and `openbot/` are versioned on their own, and so is the n8n node, which lives in its own repository.
 - `dify/` is the Dify plugin. The n8n community node is not in this repository: its source is
   [OfficialSpicrawl/n8n-nodes-spicrawl](https://github.com/OfficialSpicrawl/n8n-nodes-spicrawl), with the package at that repository's root because

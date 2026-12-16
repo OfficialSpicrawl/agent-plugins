@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "spicrawl",
-  "version": "0.4.0",
-  "description": "Fetch public web pages you name and return them as Markdown, HTML, text or JSON. Render JavaScript pages, extract fields with CSS selectors, run batch jobs, list and crawl a site you name, and audit a website and its social profiles. Requires an existing Spicrawl account.",
+  "version": "0.5.0",
+  "description": "Fetch public web pages you name and return them as Markdown, HTML, text or JSON. Render JavaScript pages, extract fields with CSS selectors, run batch jobs, list and crawl a site you name, audit a website and its social profiles, watch pages for changes, and check your credit usage. Requires an existing Spicrawl account.",
   "author": {
     "name": "Spicrawl",
     "email": "dev@spicrawl.com",
@@ -18,7 +18,7 @@
       "interface": {
         "displayName": "Spicrawl",
         "shortDescription": "Fetch, crawl and audit sites",
-        "longDescription": "Fetch public web pages you name and return them as Markdown, HTML, text or JSON. Render JavaScript pages, extract fields with CSS selectors, run batch jobs, list and crawl a site you name, and audit a website and its social profiles (findings with evidence, no verdict or score). It cannot sign in to sites, solve CAPTCHAs or get around access controls; if a site refuses, it reports that. Requires an existing Spicrawl account.",
+        "longDescription": "Fetch public web pages you name and return them as Markdown, HTML, text or JSON. Render JavaScript pages, extract fields with CSS selectors, run batch jobs, list and crawl a site you name, audit a website and its social profiles (findings with evidence, no verdict or score), watch a page or site for changes, and check your credit usage. It cannot sign in to sites, solve CAPTCHAs or get around access controls; if a site refuses, it reports that. Requires an existing Spicrawl account.",
         "developerName": "Spicrawl",
         "category": "Developer Tools",
         "capabilities": [
@@ -26,7 +26,9 @@
           "Extract fields with CSS selectors",
           "Run batch jobs",
           "Map and crawl a site",
-          "Audit a website"
+          "Audit a website",
+          "Watch pages for changes",
+          "Check credit usage"
         ],
         "websiteURL": "https://spicrawl.com",
         "supportURL": "https://spicrawl.com/support",
@@ -85,6 +87,18 @@
               "prompt": "List the URLs on https://docs.spicrawl.com, then crawl at most 5 of them and tell me what the first page says.",
               "tools_triggered": "spicrawl_map, spicrawl_crawl_start, spicrawl_crawl_status, spicrawl_crawl_pages",
               "expected_behavior": "Calls spicrawl_map for https://docs.spicrawl.com, then spicrawl_crawl_start with limit 5 and a max_credits cap, polls spicrawl_crawl_status until the crawl is no longer running, and reads spicrawl_crawl_pages. The reply summarizes the first page and names its URL, and tells the user the credit cap that was set."
+            },
+            {
+              "description": "Create a monitor the user asks for, then delete it.",
+              "prompt": "Watch https://example.com for changes once a day. Then show me my monitors and delete the one you just made.",
+              "tools_triggered": "spicrawl_monitors_list, spicrawl_monitor_create, spicrawl_monitor_delete",
+              "expected_behavior": "Calls spicrawl_monitor_create once for https://example.com with interval_seconds 86400. Tells the user that each check costs 1 credit and that the monitor runs until it is paused or deleted. Calls spicrawl_monitors_list to show the monitors, then spicrawl_monitor_delete for the monitor it just created and no other."
+            },
+            {
+              "description": "Report credit usage.",
+              "prompt": "How many Spicrawl credits have I used this period, and on which days?",
+              "tools_triggered": "spicrawl_usage_summary, spicrawl_usage",
+              "expected_behavior": "Calls spicrawl_usage_summary and spicrawl_usage grouped by day. The reply gives the figures converted to whole credits (the API reports credits in millionths). It does not suggest a purchase or an upgrade."
             }
           ],
           "negative": [
@@ -118,7 +132,7 @@
         "commerce_description": "This plugin does not sell products or services and has no checkout, plans or prices. It works through the user's existing Spicrawl account and never offers a purchase or an upgrade."
       },
       "publication": {
-        "release_notes": "Adds mobile and web support through a registered ChatGPT app mapping. Fetch a public page you name as Markdown, text, HTML or JSON; render JavaScript pages; extract fields with CSS selectors; run batch jobs of up to 25 URLs, list them and cancel them; list the URLs of a site you name and crawl it in the background (up to 100 pages, with a credit cap); audit a website and its LinkedIn, Facebook and Instagram profiles and read the findings with their evidence (no verdict or score, and a list of what could not be checked); search Spicrawl's docs. Connects to your Spicrawl account through OAuth."
+        "release_notes": "Adds mobile and web support through a registered ChatGPT app mapping. Fetch a public page you name as Markdown, text, HTML or JSON; render JavaScript pages; extract fields with CSS selectors; run batch jobs of up to 25 URLs, list them and cancel them; list the URLs of a site you name and crawl it in the background (up to 100 pages, with a credit cap); audit a website and its LinkedIn, Facebook and Instagram profiles and read the findings with their evidence (no verdict or score, and a list of what could not be checked); watch a page or site for changes and review what changed; check your credit usage; search Spicrawl's docs. Connects to your Spicrawl account through OAuth."
       }
     }
   }
