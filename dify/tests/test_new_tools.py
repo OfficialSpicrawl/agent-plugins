@@ -1,4 +1,4 @@
-"""Offline checks: job search, brand and the three monitor tools against a local fake of the Spicrawl API.
+"""Offline checks: job search, brand, the three monitor tools and the two audit tools against a local fake of the Spicrawl API.
 
 Same approach as test_spicrawl.py. Run from the plugin root:  python -m pytest tests
 """
@@ -18,6 +18,8 @@ sys.path.insert(0, str(ROOT))
 
 import tools.client  # noqa: E402
 from dify_plugin import Tool  # noqa: E402
+from tools.audit_get import AuditGetTool  # noqa: E402
+from tools.audit_start import AuditStartTool  # noqa: E402
 from tools.brand import BrandTool  # noqa: E402
 from tools.client import SpicrawlError  # noqa: E402
 from tools.jobs_search import JobsSearchTool  # noqa: E402
@@ -63,6 +65,24 @@ LATEST = {"data": [
     {"monitor_id": "M2", "event_id": "E9", "detected_at": "2026-12-01T09:00:00Z"},
 ]}
 
+AUDIT_DONE = {
+    "id": "A1", "status": "completed", "url": "https://shop.test", "error": None,
+    "report": {
+        "id": "A1", "status": "completed", "url": "https://shop.test", "preset": "compliance", "credits": 21,
+        "summary": {"high": 1, "medium": 0, "low": 0, "info": 0},
+        "findings": [{"code": "POLICY_REFUND_MISSING", "category": "compliance", "severity": "high",
+                      "title": "No refund or cancellation policy page",
+                      "evidence": [{"url": "https://shop.test/", "fetched_at": "2026-12-14T09:30:04Z", "quote": "No returns."}]}],
+        "pages": [{"type": "refund", "status": "missing"},
+                  {"type": "contact", "status": "found", "url": "https://shop.test/contact", "content": "Write to us. " * 100}],
+        "socials": [{"platform": "linkedin", "url": "https://linkedin.test/acme", "status": "ok", "last_post_at": "2026-12-09T08:00:00Z",
+                     "posts": [{"id": "7", "url": "https://linkedin.test/p/7", "created_at": "2026-12-09T08:00:00Z", "text": "New season is live."}]}],
+        "coverage": [{"source": "https://reddit.test/r/acme", "status": "blocked", "reason": "login wall"}],
+        "screenshots": [{"url": "https://shop.test/", "format": "png", "data": "QUJD" * 5000}],
+        "changes": {"previous_id": "A0", "new": ["RESTRICTED_CRYPTO"], "resolved": []},
+    },
+}
+
 
 class Fake(BaseHTTPRequestHandler):
     reply = None  # (status, payload, content type): answers every request instead of the routes below
@@ -98,6 +118,10 @@ class Fake(BaseHTTPRequestHandler):
                 return self._send(400, problem, "application/problem+json")
             return self._send(201, {"id": "MON1", "url": body["url"], "interval_seconds": iv,
                                     "next_check_at": "2026-12-03T10:00:00Z", "status": "active"})
+        if (self.command, path) == ("POST", "/v1/audit"):
+            return self._send(202, {"id": "A1", "status": "queued", "status_url": "/v1/audit/A1", "estimate_credits": 60})
+        if self.command == "GET" and path.startswith("/v1/audit/"):
+            return self._send(200, AUDIT_DONE)
         if (self.command, path) == ("GET", "/v1/monitors/latest-changes"):
             return self._send(200, LATEST)
         if self.command == "GET" and path.startswith("/v1/monitors/") and path.endswith("/changes"):
@@ -131,7 +155,7 @@ def run(tool_cls, params, key=KEY):
 def test_every_listed_tool_yaml_exists_parses_and_its_python_class_matches():
     provider = yaml.safe_load((ROOT / "provider/spicrawl.yaml").read_text())
     listed = provider["tools"]
-    for new in ("jobs_search", "brand", "monitor_create", "monitor_changes", "monitors_latest"):
+    for new in ("jobs_search", "brand", "monitor_create", "monitor_changes", "monitors_latest", "audit_start", "audit_get"):
         assert f"tools/{new}.yaml" in listed
     assert len(listed) == len(set(listed))
     for rel in listed:
@@ -406,6 +430,90 @@ def test_monitors_latest_empty():
     assert text == "No monitor has a saved change yet." and out == {"data": []}
 
 
+# ---------------------------------------------------------------- audit_start
+
+
+def test_audit_start_full_body_and_messages():
+    text, out = run(AuditStartTool, {
+        "url": " https://shop.test ", "preset": "compliance", "region": "IN", "legal_name": "Acme Pvt Ltd", "category": "apparel",
+        "country": " ", "products": "shirts, shoes ,", "socials": "https://a.test/x, https://b.test/y", "max_pages": 20.0,
+        "posts_limit": 0, "include_content": True, "screenshots": True,
+    })
+    s = SEEN[-1]
+    assert (s["method"], s["path"], s["auth"]) == ("POST", "/v1/audit", f"Bearer {KEY}")
+    assert s["body"] == {
+        "url": "https://shop.test", "preset": "compliance", "region": "IN",
+        "declared": {"legal_name": "Acme Pvt Ltd", "category": "apparel", "products": ["shirts", "shoes"]},
+        "socials": ["https://a.test/x", "https://b.test/y"], "max_pages": 20, "posts_limit": 0, "include_content": True,
+    }
+    assert out["id"] == "A1"
+    assert "A1" in text and "few minutes" in text and "60" in text
+
+
+def test_audit_start_minimal_body_sends_only_the_url():
+    run(AuditStartTool, {"url": "https://shop.test", "preset": "", "region": None, "legal_name": " ", "socials": "",
+                         "max_pages": None, "posts_limit": "", "include_content": False})
+    assert SEEN[-1]["body"] == {"url": "https://shop.test"}
+
+
+@pytest.mark.parametrize("url", [None, "", "  "])
+def test_audit_start_requires_a_url_before_any_request(url):
+    with pytest.raises(SpicrawlError, match="URL is required"):
+        run(AuditStartTool, {"url": url})
+    assert SEEN == []
+
+
+# ---------------------------------------------------------------- audit_get
+
+
+def test_audit_get_request_and_readable_report():
+    text, out = run(AuditGetTool, {"audit_id": " A 1/x "})
+    s = SEEN[-1]
+    assert (s["method"], s["path"], s["body"]) == ("GET", "/v1/audit/A%201%2Fx", None)
+    assert "[high] POLICY_REFUND_MISSING: No refund or cancellation policy page" in text
+    assert 'https://shop.test/ "No returns."' in text
+    assert "page refund: missing" in text and "page contact: found https://shop.test/contact" in text
+    assert "profile linkedin" in text and "New season is live." in text
+    assert "NOT CHECKED" in text and "reddit.test/r/acme: blocked (login wall)" in text
+    assert "new RESTRICTED_CRYPTO" in text
+    assert "not a verdict or a score" in text
+    assert "Write to us. " * 100 not in text and "..." in text  # long page text is cut in the text message
+
+
+def test_audit_get_json_drops_screenshot_data_and_keeps_the_rest():
+    _, out = run(AuditGetTool, {"audit_id": "A1"})
+    assert out["report"]["screenshots"] == [{"url": "https://shop.test/", "format": "png"}]
+    assert out["report"]["pages"][1]["content"] == "Write to us. " * 100
+    assert out["report"]["findings"][0]["code"] == "POLICY_REFUND_MISSING"
+
+
+def test_audit_get_says_when_nothing_was_left_unchecked():
+    Fake.reply = (200, {**AUDIT_DONE, "report": {**AUDIT_DONE["report"], "coverage": [], "changes": None}})
+    text, _ = run(AuditGetTool, {"audit_id": "A1"})
+    assert "Coverage: nothing was left unchecked." in text and "NOT CHECKED" not in text
+
+
+@pytest.mark.parametrize("status", ["queued", "running"])
+def test_audit_get_unfinished_tells_the_caller_to_poll_again(status):
+    Fake.reply = (200, {"id": "A1", "status": status, "url": "https://shop.test", "report": None})
+    text, _ = run(AuditGetTool, {"audit_id": "A1"})
+    assert text.endswith("Call again in 5 to 10 seconds.")
+
+
+def test_audit_get_failed_shows_the_error_and_no_findings():
+    Fake.reply = (200, {"id": "A1", "status": "failed", "url": "https://shop.test", "report": None,
+                        "error": {"code": "OUT_OF_CREDITS", "message": "Credits ran out."}})
+    text, _ = run(AuditGetTool, {"audit_id": "A1"})
+    assert text == "Audit A1 of https://shop.test: failed. OUT_OF_CREDITS: Credits ran out."
+
+
+@pytest.mark.parametrize("audit_id", [None, "", "  "])
+def test_audit_get_requires_an_id_before_any_request(audit_id):
+    with pytest.raises(SpicrawlError, match="Audit ID is required"):
+        run(AuditGetTool, {"audit_id": audit_id})
+    assert SEEN == []
+
+
 # ---------------------------------------------------------------- errors, every tool
 
 
@@ -415,6 +523,8 @@ TOOLS = {
     "monitor_create": (MonitorCreateTool, {"url": "https://site.test"}, True),
     "monitor_changes": (MonitorChangesTool, {"monitor_id": "M1"}, True),
     "monitors_latest": (MonitorsLatestTool, {}, True),
+    "audit_start": (AuditStartTool, {"url": "https://shop.test"}, False),
+    "audit_get": (AuditGetTool, {"audit_id": "A1"}, False),
 }
 
 

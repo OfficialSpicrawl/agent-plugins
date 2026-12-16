@@ -35,5 +35,6 @@ To update the OpenBot catalog:
 
 | Version | What changed |
 |---|---|
+| 1.0.2 | Description mentions site crawls and website audits. |
 | 1.0.1 | Added automated GitHub releases as part of the coordinated plugin release pipeline. |
 | 1.0.0 | Initial OpenBot marketplace manifest. |

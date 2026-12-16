@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.4.0 / Site audits, map and crawl (2026-12-15)
+
+### Skills and listings cover audits, map and crawl
+
+- The `spicrawl` skill and `GEMINI.md` cover website audits (`spicrawl_audit_start`, `spicrawl_audit_get`, `spicrawl_audits_list`, `spicrawl_audit_cancel`, `spicrawl audit`, `POST /v1/audit`) with a recipe: start, poll, read the findings, and report what could not be checked. The report has no verdict and no score, and the skill says so. The skill's description now triggers on audit requests (audit a website, vet a merchant, check policy pages, brand review).
+- The skill now also covers map and crawl: `spicrawl_map`, `spicrawl_crawl_start`, `_status`, `_pages`, `_cancel`, `spicrawl_crawls_list`, and the CLI commands `spicrawl map` and `spicrawl crawl`.
+- The webhook list has the `crawl.*` and `audit.*` events. The scope table now says which scope each route needs (`scrape` for map and audits, `batch` to start and cancel crawls, `read` to read crawls and audits).
+- ChatGPT (`spicrawl-openai`): the skill, `plugin.json` description, capabilities, default prompts, test cases and release notes add map, audits, crawls, `spicrawl_batch_list` and `spicrawl_batch_cancel`. A crawl or audit needs a site the user named. Responsible-use and never-ask-for-credentials rules are unchanged.
+- The remote browser is no longer marked coming soon. The skill and `GEMINI.md` now describe `spicrawl_browser_connect_url`, `spicrawl_browser_live_view` and `spicrawl_browser_control`: the `browser` scope, 8 credits per started minute, sessions of 60 to 900 seconds, 2 at a time, and handing a login or captcha to a person with a live view link. The skill also says the MCP tools call `response_format` and `js_render` `format` and `render`. AI extraction, stealth and the managed proxy pool stay marked coming soon. The ChatGPT plugin and Dify do not get the browser.
+- Dify 0.3.0: two new tools, Start Website Audit and Get Audit Report.
+- Descriptions and keywords in every marketplace listing, plugin manifest, `GEMINI.md`, the OpenCode package, the OpenBot manifest and the READMEs mention crawl and audit.
+
+### Version bumps
+
+- Shared collection version: `0.3.0` to `0.4.0` in `plugins/spicrawl-openai/plugin.json`, `plugins/spicrawl/.claude-plugin/plugin.json`, `.cursor-plugin/plugin.json`, `.factory-plugin/plugin.json`, `.github/plugin/plugin.json` and `gemini-extension.json`.
+- Dify plugin: `0.2.0` to `0.3.0`
+- OpenCode plugin: `0.1.2` to `0.1.3`
+- OpenBot plugin: `1.0.1` to `1.0.2`
+
 ## 0.3.0 / Job search, brand and monitors (2026-12-03)
 
 ### Skills and listings cover more of the hosted server

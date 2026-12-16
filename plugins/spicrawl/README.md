@@ -4,9 +4,9 @@
 Spicrawl's hosted [Model Context Protocol](https://modelcontextprotocol.io/) (MCP) server at
 `https://mcp.spicrawl.com/mcp`. This plugin does that for Cursor, and the same folder also serves
 Claude Code, Factory Droid, Devin and GitHub Copilot CLI; Codex and Gemini CLI have their own
-packages in the same repository (see the table below). Through the full server the agent has 24
+packages in the same repository (see the table below). Through the full server the agent has the
 `spicrawl_*` tools to fetch a web page as clean Markdown (or HTML, text or JSON), render pages that
-need JavaScript, extract fields with CSS selectors, run batch jobs, keep login sessions, read a site's brand kit, search job postings and watch pages for changes. You
+need JavaScript, extract fields with CSS selectors, run batch jobs, keep login sessions, read a site's brand kit, search job postings, watch pages for changes, map and crawl a whole site, and audit a website and its social profiles. You
 need an API key from <https://app.spicrawl.com>.
 
 Spicrawl is a web scraping API for AI agents. This plugin connects Cursor to the hosted Spicrawl MCP
@@ -20,6 +20,8 @@ With it, Cursor's agent can:
 - keep persistent login sessions (cookies and storage) across requests;
 - read a site's brand kit: logos, colors, fonts, images and social links;
 - search open job postings;
+- list a site's URLs and crawl a whole site in the background;
+- audit a website and its LinkedIn, Facebook and Instagram profiles: findings with evidence, no verdict or score, and what could not be checked;
 - watch a page for changes and alert Slack, Discord or a signed webhook;
 - read its request history, credits and usage;
 - search Spicrawl's own documentation.
@@ -57,7 +59,7 @@ called until one is set. The usage tools (`spicrawl_usage`, `spicrawl_usage_summ
 | MCP server | `mcp/cursor.json` | `spicrawl` at `https://mcp.spicrawl.com/mcp` (Streamable HTTP, API key as a Bearer token, no OAuth) |
 | Skill | `skills/spicrawl/SKILL.md` | When to use each tool, the HTTP API and CLI reference, error handling |
 
-The server offers 30 `spicrawl_*` tools to every key, and 16 more webhook and monitor tools to keys with the `webhooks` or `monitors` scope:
+The server offers these `spicrawl_*` tools to every key, and webhook and monitor tools to keys with the `webhooks` or `monitors` scope:
 
 | Tools | Use them to |
 |---|---|
@@ -66,6 +68,9 @@ The server offers 30 `spicrawl_*` tools to every key, and 16 more webhook and mo
 | `spicrawl_session_create`, `_list`, `_get`, `_context`, `_release`, `_delete` | Keep a logged-in session across requests |
 | `spicrawl_brand` | Read a site's logos, colors, fonts, images and social links |
 | `spicrawl_jobs_search` | Search open job postings; each result has an `apply_url` |
+| `spicrawl_map` | List a site's URLs without fetching them |
+| `spicrawl_crawl_start`, `_status`, `_pages`, `_cancel`, `spicrawl_crawls_list` | Crawl a site in the background and read every page. Starting needs the `batch` scope |
+| `spicrawl_audit_start`, `spicrawl_audit_get`, `spicrawl_audits_list`, `spicrawl_audit_cancel` | Audit a website and its social profiles. It runs for a few minutes; each page fetched is billed as a scrape. Findings and evidence, no verdict or score |
 | `spicrawl_webhook_create`, `_get`, `_update`, `_delete`, `_test`, `_rotate_secret`, `_deliveries`, `spicrawl_webhooks_list` | Manage webhook endpoints (JSON, Slack or Discord). Need the `webhooks` scope |
 | `spicrawl_monitor_create`, `_get`, `_update`, `_delete`, `_check`, `_changes`, `_pages`, `spicrawl_monitors_list` | Watch a page or a whole site for changes. Need the `monitors` scope |
 | `spicrawl_requests_list`, `spicrawl_request_get` | Look up request history and failures |
@@ -179,6 +184,8 @@ This folder is shared by several agent tools. Each tool has its own release ZIP 
 
 | Version | What changed |
 |---|---|
+| 0.4.0 | The skill covers site audits (`spicrawl_audit_*`, `spicrawl audit`), map and crawl, and the `crawl.*` and `audit.*` webhook events. |
+| 0.3.0 | The skill covers brand kits, job search, monitors and webhooks. |
 | 0.2.3 | Added release ZIPs for every supported agent tool; plugin behavior unchanged. |
 | 0.2.2 | Added plugin README, LICENSE, and Cursor marketplace category/tags. |
 | 0.2.1 | Aligned the skill with the public rendering tiers. |

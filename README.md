@@ -7,9 +7,9 @@
 Spicrawl's hosted [Model Context Protocol](https://modelcontextprotocol.io/) (MCP) server at
 `https://mcp.spicrawl.com/mcp`. This repository packages that connection as a plugin or extension
 for each tool, so setup is one install command plus an API key from <https://app.spicrawl.com>.
-Through the full server the agent gets 24 `spicrawl_*` tools: fetch a web page as clean Markdown
+Through the full server the agent gets the `spicrawl_*` tools: fetch a web page as clean Markdown
 (or HTML, text or JSON), render pages that need JavaScript, extract fields with CSS selectors, run
-batch jobs over lists of URLs, keep login sessions, read a site's brand kit, search job postings, watch pages for changes with webhook alerts, and read its own request history and usage. For
+batch jobs over lists of URLs, keep login sessions, read a site's brand kit, search job postings, watch pages for changes with webhook alerts, crawl sites, audit websites, and read its own request history and usage. For
 Claude Code, run `claude plugin marketplace add OfficialSpicrawl/agent-plugins && claude plugin install spicrawl@spicrawl-plugins`.
 For Gemini CLI, run `gemini extensions install https://github.com/OfficialSpicrawl/agent-plugins`.
 Cursor and Codex are in the table below.
@@ -26,6 +26,8 @@ Spicrawl is a web scraping API for AI agents. Through the MCP server an agent ca
 - keep persistent login sessions (cookies and storage);
 - read a site's brand kit: logos, colors, fonts, images and social links (`spicrawl_brand`);
 - search open job postings (`spicrawl_jobs_search`);
+- list a site's URLs (`spicrawl_map`) and crawl a whole site in the background (`spicrawl_crawl_*`);
+- audit a website and its LinkedIn, Facebook and Instagram profiles (`spicrawl_audit_*`): findings with evidence, no verdict or score, and a list of what could not be checked;
 - watch pages for changes and send alerts to Slack, Discord or a signed webhook (`spicrawl_monitor_*` and `spicrawl_webhook_*`, which need an API key with the `monitors` and `webhooks` scopes);
 - read its request history and its usage;
 - search Spicrawl's docs.
@@ -122,7 +124,7 @@ it does not use `/mcp`. It connects through OAuth at `https://mcp.spicrawl.com/c
 that endpoint is live: you sign in to your Spicrawl account and approve the connection, and no key
 is pasted into ChatGPT. That endpoint offers a restricted set of tools: `spicrawl_scrape` (GET
 requests only), `spicrawl_batch_submit`, `spicrawl_batch_status`, `spicrawl_batch_results` (up to
-25 URLs per job), `spicrawl_brand`, `spicrawl_jobs_search` and `spicrawl_docs_search` and `spicrawl_docs_read`. Until it is live, ChatGPT
+25 URLs per job), `spicrawl_brand`, `spicrawl_jobs_search`, `spicrawl_map`, `spicrawl_crawl_start`, `_crawl_status`, `_crawl_pages`, `_crawl_cancel`, `spicrawl_crawls_list`, `spicrawl_audit_start`, `_audit_get`, `_audits_list`, `_audit_cancel`, `spicrawl_batch_list`, `spicrawl_batch_cancel`, and `spicrawl_docs_search` and `spicrawl_docs_read`. Until it is live, ChatGPT
 cannot connect.
 
 ### Cursor
@@ -445,10 +447,10 @@ Notes:
   own `~/.cursor/mcp.json`.
 - `opencode/` is the source of the npm package `opencode-spicrawl` (OpenCode has no plugin
   marketplace format). It has its own `package.json` version and is published to npm separately
-  from these manifests, so its version does not have to match `0.2.3`.
+  from these manifests, so its version does not have to match `0.4.0`.
 - The collection version is `version` in `gemini-extension.json` and in the manifests under
   `plugins/` (`.claude-plugin`, `.cursor-plugin`, `.factory-plugin`, `.github/plugin` and
-  `spicrawl-openai/plugin.json`). It is `0.2.3` (0.2.0 added the Dify and n8n integrations; 0.2.1 aligned the skill with the public
+  `spicrawl-openai/plugin.json`). It is `0.4.0` (0.4.0 added crawl, map and audit to the skills and listings; 0.3.0 added brand, job search and monitors; 0.2.0 added the Dify and n8n integrations; 0.2.1 aligned the skill with the public
   rendering tiers; 0.2.2 added the plugin `README.md` and `LICENSE`, and the category and tags in the Cursor manifest, for Cursor marketplace review; 0.2.3 added the registered ChatGPT app mapping for mobile/web support and release workflows for every plugin format) and these files are bumped together. `opencode/`, `dify/` and `openbot/` are versioned on their own, and so is the n8n node, which lives in its own repository.
 - `dify/` is the Dify plugin. The n8n community node is not in this repository: its source is
   [OfficialSpicrawl/n8n-nodes-spicrawl](https://github.com/OfficialSpicrawl/n8n-nodes-spicrawl), with the package at that repository's root because
@@ -483,7 +485,7 @@ Notes:
 - `plugins/spicrawl/.github/plugin/plugin.json` gives Copilot CLI a manifest without an MCP
   server. Without it Copilot CLI would read the Claude manifest and send the literal header.
 - Manifests list only what the server offers today.
-- Coming soon, so absent from every manifest and skill step: AI extraction, stealth mode, the managed proxy pool, and the remote browser (`spicrawl_browser_connect_url`).
+- Coming soon, so absent from every manifest and skill step: AI extraction, stealth mode and the managed proxy pool. The remote browser (`spicrawl_browser_connect_url`, `spicrawl_browser_live_view`, `spicrawl_browser_control`) is live and needs a key with the `browser` scope.
 - After changing a manifest: `claude plugin validate --strict plugins/spicrawl` and
   `claude plugin validate --strict .`.
 - The repository topic `gemini-cli-extension` must be set for the Gemini gallery to list it.
@@ -529,8 +531,8 @@ plugins/spicrawl-openai/
   128 characters.
 - `supportURL`, `privacyPolicyURL` and `termsOfServiceURL` point at https://spicrawl.com/support,
   https://spicrawl.com/privacy and https://spicrawl.com/terms.
-- `extensions.com.openai.review` holds the review material the portal imports with the ZIP: five
-  positive and three negative test cases, and `commerce: false` with its description.
+- `extensions.com.openai.review` holds the review material the portal imports with the ZIP: seven
+  positive and four negative test cases, and `commerce: false` with its description.
   `extensions.com.openai.publication.release_notes` holds the release notes. The cases use only the
   tools the ChatGPT endpoint offers (see above). `review.demo_recording_url` is not in the file
   yet: add it once the walkthrough video is hosted, or enter it in the portal.

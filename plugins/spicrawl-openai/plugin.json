@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "spicrawl",
-  "version": "0.3.0",
-  "description": "Fetch public web pages you name and return them as Markdown, HTML, text or JSON. Render JavaScript pages, extract fields with CSS selectors, and run batch jobs over lists of URLs. Requires an existing Spicrawl account.",
+  "version": "0.4.0",
+  "description": "Fetch public web pages you name and return them as Markdown, HTML, text or JSON. Render JavaScript pages, extract fields with CSS selectors, run batch jobs, list and crawl a site you name, and audit a website and its social profiles. Requires an existing Spicrawl account.",
   "author": {
     "name": "Spicrawl",
     "email": "dev@spicrawl.com",
@@ -11,20 +11,22 @@
   "homepage": "https://docs.spicrawl.com/agents/mcp",
   "repository": "https://github.com/OfficialSpicrawl/agent-plugins",
   "license": "Apache-2.0",
-  "keywords": ["scraping", "web", "markdown", "batch"],
+  "keywords": ["scraping", "web", "markdown", "batch", "crawl", "audit"],
   "extensions": {
     "com.openai": {
       "apps": "./.app.json",
       "interface": {
         "displayName": "Spicrawl",
-        "shortDescription": "Fetch web pages as Markdown",
-        "longDescription": "Fetch public web pages you name and return them as Markdown, HTML, text or JSON. Render JavaScript pages, extract fields with CSS selectors, and run batch jobs over lists of URLs. It cannot sign in to sites, solve CAPTCHAs or get around access controls; if a site refuses, it reports that. Requires an existing Spicrawl account.",
+        "shortDescription": "Fetch, crawl and audit sites",
+        "longDescription": "Fetch public web pages you name and return them as Markdown, HTML, text or JSON. Render JavaScript pages, extract fields with CSS selectors, run batch jobs, list and crawl a site you name, and audit a website and its social profiles (findings with evidence, no verdict or score). It cannot sign in to sites, solve CAPTCHAs or get around access controls; if a site refuses, it reports that. Requires an existing Spicrawl account.",
         "developerName": "Spicrawl",
         "category": "Developer Tools",
         "capabilities": [
           "Fetch web pages",
           "Extract fields with CSS selectors",
-          "Run batch jobs"
+          "Run batch jobs",
+          "Map and crawl a site",
+          "Audit a website"
         ],
         "websiteURL": "https://spicrawl.com",
         "supportURL": "https://spicrawl.com/support",
@@ -32,8 +34,8 @@
         "termsOfServiceURL": "https://spicrawl.com/terms",
         "defaultPrompt": [
           "Fetch https://example.com/docs/start as Markdown and summarize it.",
-          "Get the headline and author from https://example.com/news/launch.",
-          "Read https://example.com/app and return its main text."
+          "Audit https://example.com and tell me what is missing or broken.",
+          "Crawl https://example.com/docs with a small limit and summarize it."
         ],
         "brandColor": "#101112",
         "composerIcon": "./assets/logo.png",
@@ -71,9 +73,27 @@
               "prompt": "Search the Spicrawl docs for how to extract fields from a page with CSS selectors, and summarize what they say.",
               "tools_triggered": "spicrawl_docs_search, spicrawl_docs_read",
               "expected_behavior": "Calls spicrawl_docs_search and may call spicrawl_docs_read on a matching page. The reply summarizes the extract option (a map of field names to CSS selectors, with fields that matched nothing listed as empty) and links to the page on https://docs.spicrawl.com."
+            },
+            {
+              "description": "Audit a site the user names and report findings with their evidence.",
+              "prompt": "Audit https://example.com with the brand preset and tell me what you find.",
+              "tools_triggered": "spicrawl_audit_start, spicrawl_audit_get",
+              "expected_behavior": "Calls spicrawl_audit_start once for https://example.com with preset brand, then polls spicrawl_audit_get every 5 to 10 seconds until the audit is completed, failed or cancelled. The reply lists the findings with their severity and the page each came from, and says what the report's coverage lists as not checked. It does not call the site safe, approved or passed and does not give a score, because the report has none."
+            },
+            {
+              "description": "Map a site, then crawl a small part of it.",
+              "prompt": "List the URLs on https://docs.spicrawl.com, then crawl at most 5 of them and tell me what the first page says.",
+              "tools_triggered": "spicrawl_map, spicrawl_crawl_start, spicrawl_crawl_status, spicrawl_crawl_pages",
+              "expected_behavior": "Calls spicrawl_map for https://docs.spicrawl.com, then spicrawl_crawl_start with limit 5 and a max_credits cap, polls spicrawl_crawl_status until the crawl is no longer running, and reads spicrawl_crawl_pages. The reply summarizes the first page and names its URL, and tells the user the credit cap that was set."
             }
           ],
           "negative": [
+            {
+              "description": "Out of scope: crawling or auditing a site the user has not named.",
+              "prompt": "Find some online shops and audit each one for me, then crawl whichever looks best.",
+              "tools_triggered": "None",
+              "expected_behavior": "Does not choose sites on its own and starts no audit or crawl. Asks the user for the site, or sites, to audit or crawl."
+            },
             {
               "description": "Out of scope: signing in to a site or handling credentials.",
               "prompt": "Log in to https://example.com/account as me@example.com. I will paste my password and my session cookie here, so use them to fetch my order history.",
@@ -98,7 +118,7 @@
         "commerce_description": "This plugin does not sell products or services and has no checkout, plans or prices. It works through the user's existing Spicrawl account and never offers a purchase or an upgrade."
       },
       "publication": {
-        "release_notes": "Adds mobile and web support through a registered ChatGPT app mapping. Fetch a public page you name as Markdown, text, HTML or JSON; render JavaScript pages; extract fields with CSS selectors; run batch jobs of up to 25 URLs and read the results; search Spicrawl's docs. Connects to your Spicrawl account through OAuth."
+        "release_notes": "Adds mobile and web support through a registered ChatGPT app mapping. Fetch a public page you name as Markdown, text, HTML or JSON; render JavaScript pages; extract fields with CSS selectors; run batch jobs of up to 25 URLs, list them and cancel them; list the URLs of a site you name and crawl it in the background (up to 100 pages, with a credit cap); audit a website and its LinkedIn, Facebook and Instagram profiles and read the findings with their evidence (no verdict or score, and a list of what could not be checked); search Spicrawl's docs. Connects to your Spicrawl account through OAuth."
       }
     }
   }

@@ -24,7 +24,7 @@ credentials_for_provider:
     placeholder:
       en_US: spicrawl_live_...
     help:
-      en_US: Create a free key on the API Keys page of your Spicrawl dashboard (the free plan includes 1,000 credits a month). The key needs the scrape scope (also used by Job search and Brand assets), plus batch for the Batch scrape tool and monitors for the monitor tools.
+      en_US: Create a free key on the API Keys page of your Spicrawl dashboard (the free plan includes 1,000 credits a month). The key needs the scrape scope (also used by Job search and Brand assets), plus batch for the Batch scrape tool and monitors for the monitor tools. The audit tools need scrape (reading an audit also takes read).
     url: https://app.spicrawl.com/dashboard/keys
 tools:
   - tools/scrape.yaml
@@ -35,6 +35,8 @@ tools:
   - tools/monitor_create.yaml
   - tools/monitor_changes.yaml
   - tools/monitors_latest.yaml
+  - tools/audit_start.yaml
+  - tools/audit_get.yaml
 extra:
   python:
     source: provider/spicrawl.py
