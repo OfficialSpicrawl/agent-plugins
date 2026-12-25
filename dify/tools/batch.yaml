@@ -56,7 +56,7 @@ parameters:
     label:
       en_US: JavaScript rendering
     human_description:
-      en_US: Run each page's JavaScript before capturing it. Costs more credits per page.
+      en_US: Run each page's JavaScript before capturing it. A page costs 1 credit either way.
     form: form
   - name: wait_seconds
     type: number

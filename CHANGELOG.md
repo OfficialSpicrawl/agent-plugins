@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.0 / Skills match the current API (2026-12-25)
+
+- The `spicrawl` skill, the ChatGPT skill and `GEMINI.md` say when a page is rendered (blocked, nearly empty or an empty app shell) and to set `js_render` / `render` to `true` when expected content is missing.
+- They cover the `PAGE_INCOMPLETE`, `PAGE_FALLBACK` and `PAGE_MOSTLY_HIDDEN` warnings, and the new audit findings `POLICY_REFUND_IN_TERMS` and `PAGE_ERROR`. The `spicrawl` skill and `GEMINI.md` add `exclude_hidden`, crawl estimates and monitor `ignore_patterns`.
+- Corrected: a brand lookup costs 8 credits, batch items climb like a scrape, batch `result.content` is plain text, the API's default `response_format` is `html`, and the free plan is a one-time trial.
+- ChatGPT: the skill adds `exclude_hidden`, monitor `ignore_patterns`, open batch jobs, batch retry and item content, request history, usage reconciliation, webhook reads, feedback and the docs index. These need MCP server 0.10.0. Webhook changes, sessions and the remote browser are not offered in ChatGPT.
+- Shared collection version: `0.5.0` to `0.6.0`. Dify plugin: `0.3.0` to `0.3.1` (price and free-plan text). OpenCode and OpenBot keep their versions.
+
 ## 0.5.0 / Monitors and usage in ChatGPT (2026-12-16)
 
 - ChatGPT (`spicrawl-openai`): the skill, descriptions, capabilities, test cases and release notes add the ten monitor tools, `spicrawl_usage` and `spicrawl_usage_summary`. They need MCP server 0.9.0 and two new permissions, `monitors` and `read`; ChatGPT asks for them the first time it uses one of these tools.

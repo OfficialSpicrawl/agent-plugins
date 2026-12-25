@@ -15,7 +15,7 @@ To scrape a website in Dify, install the Spicrawl plugin, add a free Spicrawl AP
 ## Configuration
 
 1. Install **Spicrawl Web Scraper** from the Dify Marketplace. You can also install the `.difypkg` file from a [`dify-v*` release](https://github.com/OfficialSpicrawl/agent-plugins/releases).
-2. Apply for an API key at https://app.spicrawl.com/dashboard/keys. The free plan includes 1,000 credits a month and needs no credit card. Keys look like `spicrawl_live_...` (spends credits) or `spicrawl_test_...` (cannot spend live credits). Give the key the `scrape` scope, plus `batch` if you will use Batch Scrape URLs and `monitors` if you will use the monitor tools. Job search and brand assets need only `scrape`. The audit tools need `scrape` (reading an audit also takes `read`) and a plan that includes crawl. Check that a new key has the scopes you need; a missing scope fails with a 403.
+2. Apply for an API key at https://app.spicrawl.com/dashboard/keys. The free plan is a one-time trial of 1,000 credits and needs no credit card. Keys look like `spicrawl_live_...` (spends credits) or `spicrawl_test_...` (cannot spend live credits). Give the key the `scrape` scope, plus `batch` if you will use Batch Scrape URLs and `monitors` if you will use the monitor tools. Job search and brand assets need only `scrape`. The audit tools need `scrape` (reading an audit also takes `read`) and a plan that includes crawl. Check that a new key has the scopes you need; a missing scope fails with a 403.
 3. In Dify, go to **Plugins > Spicrawl > To Authorize** and paste the key. Dify checks it with a free call that spends no credits.
 
 ![](./_assets/spicrawl-authorize.png)
@@ -100,7 +100,7 @@ Watch a page for changes. These need an API key with the `monitors` scope; witho
 
 **Can I use it for RAG and knowledge bases?** Yes. The default output is clean Markdown with navigation, footers and sidebars removed, which suits feeding a model or a RAG index. Pass the `text` output to an LLM node or to whatever step in your workflow indexes content.
 
-**What does it cost?** Spicrawl's free plan includes 1,000 credits a month, no credit card needed. A plain page costs 1 credit and a JavaScript-rendered page costs 3. Failed requests, bot-challenge pages and pages where the site answers with an error status such as 403 or 500 cost nothing. Markdown conversion, selectors and extraction add nothing. See https://docs.spicrawl.com/credits.
+**What does it cost?** Spicrawl's free plan is a one-time trial of 1,000 credits, no credit card needed. A plain or JavaScript-rendered page costs 1 credit; a page that needs a full browser costs 2. Failed requests, bot-challenge pages and pages where the site answers with an error status such as 403 or 500 cost nothing. Markdown conversion, selectors and extraction add nothing. See https://docs.spicrawl.com/credits.
 
 **Can I extract specific fields from a page?** Yes. Use **Extract Page Data** with a JSON object that maps field names to CSS selectors, for example `{"title": "h1", "price": ".price"}`, or turn on Autoparse to read the page's own structured metadata. You get JSON back.
 
