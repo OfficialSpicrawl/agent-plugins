@@ -344,9 +344,9 @@ page's main content, which keeps token use down.
 ### Does it work on pages that need JavaScript?
 
 Yes, with no setting needed. A request with no render option starts as a plain fetch and climbs to
-JavaScript rendering, then a full browser, only when the page is blocked or empty. Credits are 1, 1
-and 2 for those steps. `render: true` renders the JavaScript at 1 credit: set it when a page loads part of its content with
-scripts or you need `wait_for`. `render: false` forces a plain fetch.
+JavaScript rendering, then a full browser, only when the page is blocked, nearly empty or an empty app
+shell. Credits are 1, 1 and 2 for those steps. `render: true` renders the JavaScript at 1 credit: set it
+when content you expect is missing or you need `wait_for`. `render: false` forces a plain fetch.
 
 ### Can it crawl a whole website?
 
@@ -447,10 +447,10 @@ Notes:
   own `~/.cursor/mcp.json`.
 - `opencode/` is the source of the npm package `opencode-spicrawl` (OpenCode has no plugin
   marketplace format). It has its own `package.json` version and is published to npm separately
-  from these manifests, so its version does not have to match `0.5.0`.
+  from these manifests, so its version does not have to match `0.6.0`.
 - The collection version is `version` in `gemini-extension.json` and in the manifests under
   `plugins/` (`.claude-plugin`, `.cursor-plugin`, `.factory-plugin`, `.github/plugin` and
-  `spicrawl-openai/plugin.json`). It is `0.5.0` (0.5.0 added monitors and usage to the ChatGPT plugin; 0.4.0 added crawl, map and audit to the skills and listings; 0.3.0 added brand, job search and monitors; 0.2.0 added the Dify and n8n integrations; 0.2.1 aligned the skill with the public
+  `spicrawl-openai/plugin.json`). It is `0.6.0` (0.6.0 brought the skills up to the current API; 0.5.0 added monitors and usage to the ChatGPT plugin; 0.4.0 added crawl, map and audit to the skills and listings; 0.3.0 added brand, job search and monitors; 0.2.0 added the Dify and n8n integrations; 0.2.1 aligned the skill with the public
   rendering tiers; 0.2.2 added the plugin `README.md` and `LICENSE`, and the category and tags in the Cursor manifest, for Cursor marketplace review; 0.2.3 added the registered ChatGPT app mapping for mobile/web support and release workflows for every plugin format) and these files are bumped together. `opencode/`, `dify/` and `openbot/` are versioned on their own, and so is the n8n node, which lives in its own repository.
 - `dify/` is the Dify plugin. The n8n community node is not in this repository: its source is
   [OfficialSpicrawl/n8n-nodes-spicrawl](https://github.com/OfficialSpicrawl/n8n-nodes-spicrawl), with the package at that repository's root because

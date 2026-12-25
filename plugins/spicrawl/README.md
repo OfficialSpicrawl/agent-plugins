@@ -133,9 +133,9 @@ plugin itself runs no code on your machine.
 ### Does it work on pages that need JavaScript?
 
 Yes, with no setting needed. A request with no render option starts as a plain fetch and climbs to
-JavaScript rendering, then a full browser, only when the page is blocked or empty. Credits are 1, 1
-and 2 for those steps. `render: true` renders the JavaScript at 1 credit: set it when a page loads part of its content with
-scripts or you need `wait_for`. `render: false` forces a plain fetch.
+JavaScript rendering, then a full browser, only when the page is blocked, nearly empty or an empty app
+shell. Credits are 1, 1 and 2 for those steps. `render: true` renders the JavaScript at 1 credit: set it
+when content you expect is missing or you need `wait_for`. `render: false` forces a plain fetch.
 
 ### Can it crawl a whole website?
 
@@ -184,6 +184,7 @@ This folder is shared by several agent tools. Each tool has its own release ZIP 
 
 | Version | What changed |
 |---|---|
+| 0.6.0 | The skill matches the current API: when a page is rendered, page warnings, prices and monitor `ignore_patterns`. |
 | 0.5.0 | No change to this skill. The version moves with the collection: the ChatGPT plugin gained monitors and usage. |
 | 0.4.0 | The skill covers site audits (`spicrawl_audit_*`, `spicrawl audit`), map and crawl, and the `crawl.*` and `audit.*` webhook events. |
 | 0.3.0 | The skill covers brand kits, job search, monitors and webhooks. |

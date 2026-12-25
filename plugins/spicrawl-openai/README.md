@@ -6,6 +6,8 @@ This plugin works with your existing Spicrawl account.
 
 ## What it does
 
+Some tools below need MCP server 0.10.0 or later. Creating or changing webhooks, sessions and the remote browser are not offered in ChatGPT.
+
 - `spicrawl_scrape` — fetch one public page in Markdown, HTML, text, or JSON.
 - `spicrawl_brand` — read a site's logos, colors, fonts, images and social links.
 - `spicrawl_jobs_search` — search open job postings and get their apply links.
@@ -13,7 +15,11 @@ This plugin works with your existing Spicrawl account.
 - `spicrawl_map` — list a site's URLs without fetching them.
 - `spicrawl_crawl_start`, `spicrawl_crawl_status`, `spicrawl_crawl_pages`, `spicrawl_crawl_cancel`, `spicrawl_crawls_list` — crawl a site you name in the background (up to 100 pages, 50 credits unless you set another cap) and read its pages.
 - `spicrawl_audit_start`, `spicrawl_audit_get`, `spicrawl_audits_list`, `spicrawl_audit_cancel` — audit a website and its social profiles. It takes a few minutes. The report has findings with evidence, no verdict and no score, and lists what could not be checked.
-- `spicrawl_docs_search`, `spicrawl_docs_read` — search and read Spicrawl docs.
+- `spicrawl_batch_add_items`, `spicrawl_batch_close`, `spicrawl_batch_retry`, `spicrawl_batch_task_content` — extend, finish, retry and read batch jobs.
+- `spicrawl_requests_list`, `spicrawl_request_get`, `spicrawl_usage_reconciliation` — read request history and check billing.
+- `spicrawl_webhooks_list`, `spicrawl_webhook_get`, `spicrawl_webhook_deliveries` — read webhook endpoints.
+- `spicrawl_feedback` — report a wrong or missing result.
+- `spicrawl_docs_search`, `spicrawl_docs_read`, `spicrawl_docs_index` — search and read Spicrawl docs.
 
 The plugin only fetches public pages with GET requests. It cannot sign in to sites, solve CAPTCHAs, submit forms, or bypass access controls.
 
@@ -49,6 +55,7 @@ Replace `OPENAI_APP_ID` with the real app ID from your OpenAI registered app bef
 
 | Version | What changed |
 |---|---|
+| 0.6.0 | Skill brought up to the current API: when a page is rendered, page warnings, map and audit results, and the tools added in MCP server 0.10.0. |
 | 0.5.0 | Added monitor and usage tools. They need two new permissions, which ChatGPT asks for the first time it uses one. |
 | 0.4.0 | Added map, crawl, audit, batch list and batch cancel tools. A crawl or audit needs a site you name. |
 | 0.3.0 | Added brand kit and job search tools. |

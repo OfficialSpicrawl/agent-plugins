@@ -64,7 +64,7 @@ parameters:
     label:
       en_US: JavaScript rendering
     human_description:
-      en_US: 'Render the page in a browser before reading it. Costs more credits per check.'
+      en_US: 'Render the page in a browser before reading it. A check costs 1 credit either way.'
     llm_description: 'Set true when the page builds its content with JavaScript.'
     form: llm
   - name: webhook_endpoint_id
