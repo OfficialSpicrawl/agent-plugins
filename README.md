@@ -1,6 +1,7 @@
 # Spicrawl agent plugins: web scraping for Claude Code, Cursor, Codex and Gemini CLI
 
-[![smithery badge](https://smithery.ai/badge/spicrawl/web-scraper)](https://smithery.ai/servers/spicrawl/web-scraper)
+[![@spicrawl/mcp downloads](https://img.shields.io/npm/dm/@spicrawl/mcp.svg?label=%40spicrawl%2Fmcp%20downloads)](https://www.npmjs.com/package/@spicrawl/mcp)
+[![opencode-spicrawl downloads](https://img.shields.io/npm/dm/opencode-spicrawl.svg?label=opencode-spicrawl%20downloads)](https://www.npmjs.com/package/opencode-spicrawl)
 [![M8ven Score](https://m8ven.ai/badge/mcp/officialspicrawl-agent-plugins-1wxo06?v=e14d0b2e7bd0e766d550131b0f3a0b3e)](https://m8ven.ai/mcp/officialspicrawl-agent-plugins-1wxo06?s=readme)
 
 **How do I give Claude Code, Cursor, Codex or Gemini CLI web scraping?** Connect the agent to
